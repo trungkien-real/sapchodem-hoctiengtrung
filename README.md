@@ -1,5 +1,5 @@
 # 🏮 Sạp Chợ Đêm
-Dự án phục vụ học tập.
+**Dự án phục vụ học tập.📚**
 
 **Sạp Chợ Đêm** là tựa game web mô phỏng quản lý sạp hàng giúp bạn học từ vựng và luyện phản xạ nghe – đọc tiếng Trung từ **HSK 1 đến HSK 5** (ước lượng theo chuẩn HSK 2.0). Thay vì học thuộc lòng thụ động, bạn sẽ trực tiếp nhập hàng ở chợ sỉ, bày món lên kệ, phục vụ nhiều khách cùng lúc với đồng hồ chờ 10–20 giây, xử lý câu hỏi gọi món bằng chữ Hán, đọc tổng tiền và ôn tập thêm ở quán trà hay tiệm thú cưng.
 
