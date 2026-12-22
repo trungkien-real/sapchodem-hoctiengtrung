@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151a3d">
+<meta name="description" content="Game học từ vựng tiếng Trung HSK 1-5: đi phố đêm, nhập hàng, bán cho khách và đọc giá.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏮</text></svg>">
+<style>html,body{margin:0}body{height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}[hidden]{display:none!important}</style>
+<title>Sạp chợ đêm</title>
+<meta name="claude:search" content="Game học từ vựng tiếng Trung HSK 1 đến HSK 5 theo kiểu quản lý nhà hàng chợ đêm: nhập hàng, xếp món lên kệ tủ, phục vụ nhiều khách cùng lúc, mỗi khách có đồng hồ chờ 10 đến 20 giây, nghe câu gọi món bằng chữ Hán, đọc giá và ôn từ ở quán trà. Gồm khoảng 87 món, 139 từ giao tiếp, 43 mẫu câu, pinyin, giọng đọc, sổ từ. A Chinese vocabulary restaurant game, HSK 1-5.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;700&family=Noto+Sans+SC:wght@500;700&display=swap">
+<style>
+/* Layout: một cột khổ điện thoại, mái bạt trên, quầy gỗ dưới. Một giao diện đêm duy nhất. */
+:root{color-scheme:dark;--sky:#151a3d;--panel:#222a58;--line:#3b4480;--ink:#fdf6e6;--mute:#b4b9dd;
+--lantern:#e23d3d;--bulb:#ffc94d;--jade:#3fbf8f;--wood:#8a5231;--wood2:#6e3f25;--paper:#fff4da;--paperink:#2a1d14;
+--disp:'Baloo 2',system-ui,sans-serif;--body:'Be Vietnam Pro',system-ui,sans-serif;--han:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+html,body{height:100%}
+body{overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{background:var(--sky);color:var(--ink);font:14px/1.45 var(--body)}
+*{box-sizing:border-box}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;min-height:0}
+.awning{height:30px;flex:none;background:repeating-linear-gradient(90deg,var(--lantern) 0 36px,var(--paper) 36px 72px);
+-webkit-mask:radial-gradient(18px 12px at 18px 18px,#000 98%,#0000) 0 100%/36px 100% repeat-x,linear-gradient(#000 0 0) top/100% 19px no-repeat;mask:radial-gradient(18px 12px at 18px 18px,#000 98%,#0000) 0 100%/36px 100% repeat-x,linear-gradient(#000 0 0) top/100% 19px no-repeat}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding-block:10px 14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+h1,h2{font-family:var(--disp);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:44px;color:var(--bulb)} h2{font-size:24px}
+p{margin:0}.mute{color:var(--mute)}.han{font-family:var(--han)}
+button{font:600 14px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--bulb);outline-offset:2px}
+.go{background:var(--bulb);color:var(--paperink);border-color:var(--bulb);font:800 18px var(--disp)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>.grow{flex:1;min-width:0}
+.hud{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums;font-weight:700}
+.hud b{color:var(--bulb)}
+.sign{margin:auto 0;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.lamps{font-size:44px;letter-spacing:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.card .ic{font-size:30px;flex:none}.card .grow{flex:1;min-width:0}
+.card .han{font-size:22px;font-weight:700}
+.qty{display:flex;align-items:center;gap:6px;flex:none}.qty button{width:34px;height:34px;padding:0;font-size:18px}
+.qty output{min-width:22px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.guest{display:flex;gap:10px;align-items:flex-start}
+.face{font-size:52px;line-height:1;flex:none}
+.bubble{flex:1;min-width:0;background:var(--paper);color:var(--paperink);border-radius:4px 16px 16px 16px;padding:10px 12px;min-height:88px}
+.bubble .han{font-size:23px;font-weight:700;line-height:1.35}
+.bubble small{display:block;font-size:13px}
+.help button{padding:7px 10px;font-size:13px}.help button{flex:1}
+.msg{min-height:40px;text-align:center;font-weight:500;display:flex;align-items:center;justify-content:center}
+.msg.ok{color:var(--jade)}.msg.bad{color:#ff8f8f}
+.tray{min-height:52px;border:2px dashed var(--line);border-radius:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:4px 8px}
+.tray button{font-size:26px;padding:2px 6px}
+.counter{flex:1;min-height:128px;overflow-y:auto;background:var(--wood) repeating-linear-gradient(var(--wood) 0 60px,var(--wood2) 60px 66px) local;border-radius:14px;padding:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;align-content:start}
+.good{height:58px;position:relative;background:var(--paper);border:0;font-size:34px;padding:0;color:var(--paperink)}
+.good i{position:absolute;right:5px;bottom:2px;font:700 12px var(--body);font-style:normal}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choices button{font:700 22px var(--han);padding:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{background:var(--panel);border-radius:12px;padding:10px 4px}.stats b{display:block;font:800 26px var(--disp);color:var(--bulb)}
+.lv{font-size:12px;font-weight:700;flex:none}.lv1{color:var(--mute)}.lv2{color:var(--bulb)}.lv3{color:var(--jade)}
+.tag{color:var(--bulb);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+#stage{position:relative;border-radius:14px;overflow:hidden;flex:none}
+#stage.big{flex:1;min-height:220px}#stage.mini{height:clamp(120px,22vh,170px)}
+#cv{display:block;width:100%;height:100%;touch-action:manipulation;cursor:pointer;position:absolute;inset:0}
+.screen{overflow-y:auto}
+.pad{width:64px;font-size:20px;user-select:none;-webkit-user-select:none;touch-action:none}
+.fx{position:fixed;font-size:22px;pointer-events:none;z-index:20}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 44px);transform:translateX(-50%);width:max-content;max-width:90%;background:var(--paper);color:var(--paperink);font-weight:700;padding:8px 14px;border-radius:20px;z-index:30;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ .sign{animation:up .3s ease-out}@keyframes up{from{transform:translateY(14px);opacity:.4}}
+ .pop{animation:pop .45s cubic-bezier(.2,1.8,.4,1)}@keyframes pop{from{transform:scale(.4)}}
+ .shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+ button:active:not(:disabled){transform:scale(.95)}
+}
+.play,.col{display:contents}
+.keys{display:none;font-size:12px;text-align:center;color:var(--mute)}
+kbd{font:700 11px var(--body);border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:var(--panel)}
+@media (hover:hover){button:hover:not(:disabled){filter:brightness(1.15)}}
+@media (hover:hover) and (pointer:fine) and (min-width:600px){.keys{display:block}}
+@media (max-height:700px){.awning{display:none}h1{font-size:34px}.screen{gap:8px}.bubble{min-height:70px}.bubble .han{font-size:20px}.msg{min-height:30px}}
+/* rộng: máy tính, máy tính bảng, điện thoại xoay ngang */
+@media (min-width:760px),(orientation:landscape) and (min-width:560px){
+ #app{max-width:1040px;max-height:780px;position:relative;top:max(0px,calc((100% - 780px)/2))}
+ .play{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;flex:1;min-height:0}
+ .col{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0;overflow-y:auto}
+ .col #stage.mini{flex:1;height:auto;min-height:118px}
+ .scroll{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));align-content:start}
+ .sign{width:100%;max-width:560px;margin-inline:auto}
+ .counter{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.good{height:80px;font-size:46px}.tray button{font-size:32px}
+ .screen>.go,.screen>.row,.screen>#bk{width:100%;max-width:640px;margin-inline:auto}
+}
+@media (max-height:500px) and (orientation:landscape){
+ .counter{grid-template-columns:repeat(auto-fill,minmax(68px,1fr))}.good{height:52px;font-size:30px}
+ .awning{display:none}.screen{gap:6px;padding-block:6px 8px}h1{font-size:26px}h2{font-size:19px}
+ button{padding:6px 10px}.go{font-size:16px}.bubble{min-height:56px;padding:6px 10px}.bubble .han{font-size:18px}
+ .tray{min-height:42px}.tray button{font-size:20px}.msg{min-height:22px;font-size:13px}.keys{display:none}
+ .choices button{padding:8px;font-size:18px}#stage.big{min-height:120px}.sign{gap:6px}.counter{min-height:90px}
+}
+.tabs{display:flex;gap:4px;flex:none}
+.tab{flex:1;min-width:0;padding:6px 2px;font-size:18px;text-align:center}
+.tab.on{background:var(--bulb);color:var(--paperink);border-color:var(--bulb)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{padding:5px 10px;font-size:12px}
+.chips .on{background:var(--bulb);color:var(--paperink);border-color:var(--bulb)}
+.card{flex-wrap:wrap}
+.card .w{flex:1;min-width:0;display:flex;gap:10px;align-items:center;background:none;border:0;text-align:left;color:inherit;padding:0}
+.card .s{flex-basis:100%;text-align:left;background:#0003;border:0;border-radius:8px;padding:6px 8px;color:inherit}
+.card .s small,.chat small{display:block;font:400 12px var(--body);opacity:.85}
+.lvbox{display:flex;flex-direction:column;align-items:flex-end;font-size:11px;flex:none;gap:2px}
+.chat{width:100%;background:var(--paper);color:var(--paperink);border:0;border-radius:12px;padding:8px 10px;text-align:left;cursor:pointer;line-height:1.35}
+.chat small{opacity:.8}
+@media (min-width:760px){.tab::after{content:' ' attr(data-l);font-size:12px}}
+@media (max-height:500px) and (orientation:landscape){.tab{padding:3px 2px;font-size:15px}}
+/* ---- nhà hàng: khách chờ, kệ tủ ---- */
+#stage.dine{height:clamp(130px,21vh,200px)}
+.gbar{display:flex;gap:6px;align-items:stretch;flex:none}
+.guests{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;align-items:stretch;min-height:44px}
+.guests>.mute{align-self:center}
+.gchip{display:flex;align-items:center;gap:6px;flex:none;padding:5px 8px;border-radius:12px}
+.gchip .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--body);font-style:normal;color:#fff;text-shadow:0 0 3px #000,0 0 2px #000;flex:none}
+.gchip .bar{width:40px;height:7px;background:#0006;border-radius:4px;overflow:hidden;display:block}
+.gchip .bar i{display:block;height:100%;width:100%;background:var(--jade)}
+.gchip.sel{outline:2px solid var(--bulb);outline-offset:0;background:#2c3670}
+.gchip:disabled{opacity:.55}
+#pause{flex:none;width:44px;font-size:16px;padding:0}
+.cabinet{--row:68px;--cw:62px;flex:1;min-height:calc(var(--row)*2 + 12px);overflow-y:auto;border-radius:12px;border:5px solid #5a3219;border-top-width:9px;
+ background:repeating-linear-gradient(180deg,#34190d 0 calc(var(--row) - 9px),#b07440 calc(var(--row) - 9px) calc(var(--row) - 4px),#6e3f25 calc(var(--row) - 4px) var(--row)) local;
+ box-shadow:inset 0 0 16px #000b;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw),1fr));grid-auto-rows:var(--row);align-content:start;padding:0 4px}
+.dish{position:relative;height:calc(var(--row) - 7px);padding:0 0 3px;border:0;background:transparent;display:flex;align-items:flex-end;justify-content:center;font-size:calc(var(--row)*.52);line-height:1;filter:drop-shadow(0 3px 2px #000a)}
+.dish i{position:absolute;right:3px;bottom:0;font:700 11px var(--body);font-style:normal;background:#0009;color:#fff4da;border-radius:6px;padding:0 4px}
+.dish .k{display:none;position:absolute;left:3px;top:2px;font:700 10px var(--body);color:#ffd9a0}
+.dish:disabled{opacity:.3}
+@media (hover:hover){.dish:hover:not(:disabled){filter:drop-shadow(0 3px 2px #000a) brightness(1.2)}}
+.paused .bubble,.paused .cabinet,.paused .tray,.paused .sign,.paused .guests{visibility:hidden}
+.missed{display:flex;flex-direction:column;gap:6px;flex:none;max-height:28vh;overflow-y:auto}
+@media (max-height:700px){.cabinet{--row:60px;--cw:56px}.gchip{padding:3px 7px}.guests{min-height:38px}#pause{width:40px}}
+@media (min-width:760px),(orientation:landscape) and (min-width:560px){
+ .col #stage.dine{flex:1;height:auto;min-height:150px}
+ .cabinet{--row:88px;--cw:80px}.dish .k{display:block}
+}
+@media (max-height:500px) and (orientation:landscape){.cabinet{--row:56px;--cw:54px}.dish .k{display:none}.col #stage.dine{min-height:100px}}
+
+/* chỉnh sau khi xem ảnh chụp */
+.gchip{flex:1 1 0;min-width:0;justify-content:center;max-width:150px}
+.gchip .bar{flex:1;width:auto;min-width:18px}
+.gchip .n{text-shadow:none}
+#pause b{font-size:15px;letter-spacing:1px}
+.bubble{min-height:72px}.msg{min-height:30px}
+@media (max-width:480px){.gchip .st{display:none}}
+</style>
+</head>
+<body>
+<div id="app"><div class="awning" aria-hidden="true"></div><main class="screen" id="s"></main></div>
+<script>
+// ---------- dữ liệu. Cấp HSK ước lượng theo danh sách HSK 2.0, vài từ có thể lệch một bậc.
+const MW={'个':['gè','cái, quả'],'根':['gēn','cây, quả dài'],'杯':['bēi','cốc, ly'],'碗':['wǎn','bát'],'盘':['pán','đĩa'],'块':['kuài','miếng, cục'],'串':['chuàn','xiên, chùm'],
+'件':['jiàn','cái (áo)'],'条':['tiáo','con, cái (dài mềm)'],'双':['shuāng','đôi'],'瓶':['píng','chai'],'本':['běn','quyển'],'张':['zhāng','tờ, chiếc'],'把':['bǎ','cái (có cán)'],
+'盒':['hé','hộp'],'部':['bù','chiếc (điện thoại)'],'支':['zhī','cây (bút)'],'份':['fèn','phần, tờ'],'束':['shù','bó'],'斤':['jīn','cân (500g)'],'台':['tái','chiếc (máy)'],
+'辆':['liàng','chiếc (xe)'],'顶':['dǐng','chiếc (mũ)'],'盏':['zhǎn','bóng (đèn)'],'包':['bāo','gói'],'只':['zhī','con'],'副':['fù','bộ, cặp'],'颗':['kē','viên, hạt'],'节':['jié','viên (pin)'],'床':['chuáng','chiếc (chăn)']};
+const yi=m=>/[àèìòùǜ]/.test(MW[m][0])?'yí':'yì';
+const NUM=['','一','两','三','四','五'], NP=['','','liǎng','sān','sì','wǔ'];
+const CATS=[['food','🍜','Món ăn'],['drink','🥤','Đồ uống'],['home','🏠','Gia dụng'],['study','📚','Học tập'],['wear','👕','Thời trang'],['tech','📱','Điện tử'],['misc','🎁','Khác']];
+// [id, biểu tượng, chữ Hán, pinyin, nghĩa, lượng từ, giá nhập, giá bán, HSK, nhóm]
+const ITEMS=[
+// HSK 1
+['apple','🍎','苹果','píngguǒ','táo','个',2,4,1,'food'],['tea','🍵','茶','chá','trà','杯',2,4,1,'drink'],['water','💧','水','shuǐ','nước','杯',1,2,1,'drink'],
+['rice','🍚','米饭','mǐfàn','cơm','碗',2,5,1,'food'],['dish','🥬','菜','cài','rau, món ăn','盘',3,6,1,'food'],['fruit','🍓','水果','shuǐguǒ','trái cây','份',3,6,1,'food'],
+['cup','🥃','杯子','bēizi','cái cốc','个',3,6,1,'home'],['book','📖','书','shū','sách','本',4,8,1,'study'],['clothes','👕','衣服','yīfu','quần áo','件',8,15,1,'wear'],
+['chair','💺','椅子','yǐzi','cái ghế','把',6,11,1,'home'],
+['computer','💻','电脑','diànnǎo','máy tính','台',28,50,1,'tech'],['tv','📺','电视','diànshì','tivi','台',26,46,1,'tech'],
+// HSK 2
+['egg','🥚','鸡蛋','jīdàn','trứng gà','个',1,2,2,'food'],['coffee','☕','咖啡','kāfēi','cà phê','杯',5,9,2,'drink'],['milk','🥛','牛奶','niúnǎi','sữa bò','杯',3,6,2,'drink'],
+['noodle','🍜','面条','miàntiáo','mì sợi','碗',5,9,2,'food'],['melon','🍉','西瓜','xīguā','dưa hấu','块',2,4,2,'food'],['fish','🐟','鱼','yú','cá','条',6,11,2,'food'],
+['mutton','🍖','羊肉','yángròu','thịt cừu','斤',8,14,2,'food'],['medicine','💊','药','yào','thuốc','盒',4,8,2,'misc'],['watch','⌚','手表','shǒubiǎo','đồng hồ đeo tay','块',12,22,2,'wear'],
+['phone','📱','手机','shǒujī','điện thoại','部',20,36,2,'tech'],['pencil','✏️','铅笔','qiānbǐ','bút chì','支',1,3,2,'study'],['paper','📰','报纸','bàozhǐ','tờ báo','份',2,4,2,'study'],
+['ticket','🎫','票','piào','vé','张',4,8,2,'study'],['flower','🌸','花','huā','hoa','束',5,9,2,'misc'],['basketball','🏀','篮球','lánqiú','bóng rổ','个',10,18,2,'misc'],
+['football','⚽','足球','zúqiú','bóng đá','个',9,16,2,'misc'],
+// HSK 3
+['cake','🍰','蛋糕','dàngāo','bánh ngọt','块',6,10,3,'food'],['bread','🍞','面包','miànbāo','bánh mì','个',3,5,3,'food'],['banana','🍌','香蕉','xiāngjiāo','chuối','根',1,3,3,'food'],
+['beer','🍺','啤酒','píjiǔ','bia','瓶',4,7,3,'drink'],['drink','🥤','饮料','yǐnliào','nước giải khát','瓶',3,6,3,'drink'],['chopsticks','🥢','筷子','kuàizi','đũa','双',2,4,3,'home'],
+['plate','🍽️','盘子','pánzi','cái đĩa','个',3,6,3,'home'],['bowl','🥣','碗','wǎn','cái bát','个',2,4,3,'home'],['hat','🧢','帽子','màozi','mũ','顶',8,14,3,'wear'],
+['trousers','👖','裤子','kùzi','quần dài','条',12,20,3,'wear'],['skirt','👗','裙子','qúnzi','váy','条',15,26,3,'wear'],['shirt','👔','衬衫','chènshān','áo sơ mi','件',14,24,3,'wear'],
+['shoes','👞','皮鞋','píxié','giày da','双',20,35,3,'wear'],['umbrella','☂️','伞','sǎn','cái ô','把',5,9,3,'home'],['camera','📷','照相机','zhàoxiàngjī','máy ảnh','台',40,70,3,'tech'],
+['bicycle','🚲','自行车','zìxíngchē','xe đạp','辆',40,70,3,'tech'],['lamp','💡','灯','dēng','đèn','盏',6,10,3,'tech'],['notebook','📓','笔记本','bǐjìběn','vở, sổ tay','本',4,7,3,'study'],
+['dict','📚','词典','cídiǎn','từ điển','本',12,20,3,'study'],['gift','🎁','礼物','lǐwù','quà tặng','份',8,14,3,'misc'],['map','🗺️','地图','dìtú','bản đồ','张',5,9,3,'study'],
+['luggage','🧳','行李箱','xínglǐxiāng','vali','个',25,42,3,'misc'],
+['bag','👜','包','bāo','túi xách','个',12,22,3,'wear'],['menu','📋','菜单','càidān','thực đơn','份',1,2,3,'study'],['photo','🖼️','照片','zhàopiàn','ảnh','张',1,3,3,'misc'],['panda','🐼','熊猫','xióngmāo','gấu trúc bông','个',12,22,3,'misc'],
+// HSK 4
+['dump','🥟','饺子','jiǎozi','sủi cảo','盘',6,11,4,'food'],['biscuit','🍪','饼干','bǐnggān','bánh quy','包',3,6,4,'food'],['choco','🍫','巧克力','qiǎokèlì','sô-cô-la','块',4,8,4,'food'],
+['candy','🍬','糖','táng','kẹo','颗',1,2,4,'food'],['grape','🍇','葡萄','pútao','nho','串',5,9,4,'food'],['soup','🍲','汤','tāng','canh','碗',4,8,4,'food'],
+['duck','🦆','烤鸭','kǎoyā','vịt quay','只',28,48,4,'food'],['salt','🧂','盐','yán','muối','包',1,3,4,'food'],['juice','🍹','果汁','guǒzhī','nước ép','杯',4,8,4,'drink'],
+['mwater','🚰','矿泉水','kuàngquánshuǐ','nước khoáng','瓶',2,4,4,'drink'],['glasses','👓','眼镜','yǎnjìng','kính mắt','副',25,45,4,'wear'],['socks','🧦','袜子','wàzi','tất','双',4,8,4,'wear'],
+['key','🔑','钥匙','yàoshi','chìa khóa','把',3,6,4,'misc'],['magazine','📕','杂志','zázhì','tạp chí','本',6,11,4,'study'],['envelope','✉️','信封','xìnfēng','phong bì','个',1,2,4,'study'],
+['spoon','🥄','勺子','sháozi','cái thìa','把',2,4,4,'home'],['knife','🔪','刀','dāo','con dao','把',6,11,4,'home'],['sofa','🛋️','沙发','shāfā','ghế sofa','张',40,72,4,'home'],
+['box','📦','盒子','hézi','cái hộp','个',2,4,4,'home'],['plastic','🛍️','塑料袋','sùliàodài','túi nilon','个',1,2,4,'home'],['shuttle','🏸','羽毛球','yǔmáoqiú','cầu lông','个',5,9,4,'misc'],
+// HSK 5
+['ice','🍦','冰淇淋','bīngqílín','kem','个',4,8,5,'food'],['snack','🥮','点心','diǎnxin','điểm tâm','份',5,9,5,'food'],['soap','🧼','肥皂','féizào','xà phòng','块',3,6,5,'home'],
+['battery','🔋','电池','diànchí','pin','节',2,4,5,'tech'],['charger','🔌','充电器','chōngdiànqì','bộ sạc','个',12,22,5,'tech'],['quilt','🛏️','被子','bèizi','chăn','床',20,36,5,'home'],
+['fork','🍴','叉子','chāzi','cái nĩa','把',2,4,5,'home'],['ruler','📏','尺子','chǐzi','cây thước','把',2,4,5,'study'],['toy','🧸','玩具','wánjù','đồ chơi','个',8,14,5,'misc'],
+['gloves','🧤','手套','shǒutào','găng tay','双',10,18,5,'wear'],['scarf','🧣','围巾','wéijīn','khăn quàng','条',12,22,5,'wear'],['candle','🕯️','蜡烛','làzhú','nến','根',3,6,5,'home']
+].map(a=>({id:a[0],ic:a[1],han:a[2],py:a[3],vi:a[4],mw:a[5],cost:a[6],price:a[7],tier:a[8],lv:a[8],cat:a[9],
+ sent:['老板，我要一'+a[5]+a[2]+'。','Lǎobǎn, wǒ yào '+yi(a[5])+' '+MW[a[5]][0]+' '+a[3]+'.','Chủ quán, cho tôi 1 '+a[4]+'.']}));
+const BY=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+// Từ giao tiếp ở chợ: [chữ Hán, pinyin, nghĩa, HSK, câu ví dụ, pinyin câu, nghĩa câu]
+const WORDS=[
+['钱','qián','tiền',1,'你有钱吗？','Nǐ yǒu qián ma?','Bạn có tiền không?'],['多少','duōshao','bao nhiêu',1,'这个多少钱？','Zhège duōshao qián?','Cái này bao nhiêu tiền?'],
+['买','mǎi','mua',1,'我想买苹果。','Wǒ xiǎng mǎi píngguǒ.','Tôi muốn mua táo.'],['大','dà','to, lớn',1,'这个杯子很大。','Zhège bēizi hěn dà.','Cái cốc này rất to.'],
+['小','xiǎo','nhỏ',1,'我要小的。','Wǒ yào xiǎo de.','Tôi lấy cái nhỏ.'],['好','hǎo','tốt, được',1,'这个很好。','Zhège hěn hǎo.','Cái này rất tốt.'],
+['多','duō','nhiều',1,'今天人很多。','Jīntiān rén hěn duō.','Hôm nay rất đông người.'],['少','shǎo','ít',1,'这里的人很少。','Zhèlǐ de rén hěn shǎo.','Ở đây rất ít người.'],
+['请','qǐng','xin mời, làm ơn',1,'请坐。','Qǐng zuò.','Mời ngồi.'],['谢谢','xièxie','cảm ơn',1,'谢谢你，再见。','Xièxie nǐ, zàijiàn.','Cảm ơn bạn, tạm biệt.'],
+['喜欢','xǐhuan','thích',1,'我喜欢这个。','Wǒ xǐhuan zhège.','Tôi thích cái này.'],['没有','méiyǒu','không có',1,'对不起，没有了。','Duìbuqǐ, méiyǒu le.','Xin lỗi, hết rồi.'],
+['便宜','piányi','rẻ',2,'今天的苹果很便宜。','Jīntiān de píngguǒ hěn piányi.','Táo hôm nay rất rẻ.'],['贵','guì','đắt',2,'这个太贵了。','Zhège tài guì le.','Cái này đắt quá.'],
+['卖','mài','bán',2,'你们卖牛奶吗？','Nǐmen mài niúnǎi ma?','Các bạn có bán sữa không?'],['新','xīn','mới',2,'这是新的。','Zhè shì xīn de.','Đây là đồ mới.'],
+['红','hóng','đỏ',2,'我喜欢红的。','Wǒ xǐhuan hóng de.','Tôi thích cái màu đỏ.'],['白','bái','trắng',2,'这件衣服是白的。','Zhè jiàn yīfu shì bái de.','Chiếc áo này màu trắng.'],
+['一起','yìqǐ','cùng nhau',2,'我们一起去吧。','Wǒmen yìqǐ qù ba.','Chúng ta cùng đi nhé.'],['快','kuài','nhanh',2,'请快一点。','Qǐng kuài yìdiǎn.','Làm ơn nhanh một chút.'],
+['找','zhǎo','tìm; thối lại',2,'我在找我的手机。','Wǒ zài zhǎo wǒ de shǒujī.','Tôi đang tìm điện thoại của mình.'],['送','sòng','tặng',2,'这个送给你。','Zhège sòng gěi nǐ.','Cái này tặng bạn.'],
+['非常','fēicháng','rất, vô cùng',2,'这个非常好吃。','Zhège fēicháng hǎochī.','Cái này cực kỳ ngon.'],['好吃','hǎochī','ngon',2,'面条很好吃。','Miàntiáo hěn hǎochī.','Mì sợi rất ngon.'],
+['颜色','yánsè','màu sắc',2,'你喜欢什么颜色？','Nǐ xǐhuan shénme yánsè?','Bạn thích màu gì?'],['开始','kāishǐ','bắt đầu',2,'我们开始吧。','Wǒmen kāishǐ ba.','Chúng ta bắt đầu nhé.'],
+['一共','yígòng','tổng cộng',3,'一共十五块。','Yígòng shíwǔ kuài.','Tổng cộng 15 tệ.'],['新鲜','xīnxiān','tươi',3,'这条鱼很新鲜。','Zhè tiáo yú hěn xīnxiān.','Con cá này rất tươi.'],
+['甜','tián','ngọt',3,'这个西瓜很甜。','Zhège xīguā hěn tián.','Quả dưa hấu này rất ngọt.'],['干净','gānjìng','sạch sẽ',3,'这里很干净。','Zhèlǐ hěn gānjìng.','Chỗ này rất sạch sẽ.'],
+['超市','chāoshì','siêu thị',3,'我经常去超市买东西。','Wǒ jīngcháng qù chāoshì mǎi dōngxi.','Tôi thường đến siêu thị mua đồ.'],['客人','kèrén','khách',3,'客人来了。','Kèrén lái le.','Khách đến rồi.'],
+['需要','xūyào','cần',3,'你需要什么？','Nǐ xūyào shénme?','Bạn cần gì?'],['选择','xuǎnzé','lựa chọn',3,'这里有很多选择。','Zhèlǐ yǒu hěn duō xuǎnzé.','Ở đây có nhiều lựa chọn.'],
+['试','shì','thử',3,'你可以试一下。','Nǐ kěyǐ shì yíxià.','Bạn có thể thử xem.'],['换','huàn','đổi',3,'我想换一个。','Wǒ xiǎng huàn yí gè.','Tôi muốn đổi cái khác.'],
+['特别','tèbié','đặc biệt',3,'这个特别好。','Zhège tèbié hǎo.','Cái này đặc biệt tốt.'],['方便','fāngbiàn','tiện lợi',3,'在这里买东西很方便。','Zài zhèlǐ mǎi dōngxi hěn fāngbiàn.','Mua đồ ở đây rất tiện.'],
+['满意','mǎnyì','hài lòng',3,'我很满意。','Wǒ hěn mǎnyì.','Tôi rất hài lòng.'],['习惯','xíguàn','quen, thói quen',3,'我习惯早上买面包。','Wǒ xíguàn zǎoshang mǎi miànbāo.','Tôi quen mua bánh mì vào buổi sáng.'],
+['打折','dǎzhé','giảm giá',4,'今天所有东西都打折。','Jīntiān suǒyǒu dōngxi dōu dǎzhé.','Hôm nay mọi thứ đều giảm giá.'],['价格','jiàgé','giá cả',4,'这里的价格不高。','Zhèlǐ de jiàgé bù gāo.','Giá ở đây không cao.'],
+['顾客','gùkè','khách hàng',4,'顾客是我们的朋友。','Gùkè shì wǒmen de péngyou.','Khách hàng là bạn của chúng tôi.'],['零钱','língqián','tiền lẻ',4,'你有零钱吗？','Nǐ yǒu língqián ma?','Bạn có tiền lẻ không?'],
+['现金','xiànjīn','tiền mặt',4,'我只有现金。','Wǒ zhǐyǒu xiànjīn.','Tôi chỉ có tiền mặt.'],['付款','fùkuǎn','thanh toán',4,'请在这里付款。','Qǐng zài zhèlǐ fùkuǎn.','Mời thanh toán ở đây.'],
+['质量','zhìliàng','chất lượng',4,'这个的质量很好。','Zhège de zhìliàng hěn hǎo.','Chất lượng cái này rất tốt.'],['味道','wèidào','hương vị',4,'这个汤的味道不错。','Zhège tāng de wèidào búcuò.','Hương vị món canh này không tệ.'],
+['辣','là','cay',4,'这个菜有点儿辣。','Zhège cài yǒudiǎnr là.','Món này hơi cay.'],['咸','xián','mặn',4,'汤有点儿咸。','Tāng yǒudiǎnr xián.','Canh hơi mặn.'],
+['酸','suān','chua',4,'这个葡萄有点儿酸。','Zhège pútao yǒudiǎnr suān.','Nho này hơi chua.'],['麻烦','máfan','phiền, làm phiền',4,'麻烦你了。','Máfan nǐ le.','Làm phiền bạn rồi.'],
+['合适','héshì','vừa vặn, phù hợp',4,'这件衣服很合适。','Zhè jiàn yīfu hěn héshì.','Chiếc áo này rất vừa.'],['免费','miǎnfèi','miễn phí',4,'今天的茶是免费的。','Jīntiān de chá shì miǎnfèi de.','Trà hôm nay miễn phí.'],
+['排队','páiduì','xếp hàng',4,'请排队。','Qǐng páiduì.','Làm ơn xếp hàng.'],['保证','bǎozhèng','đảm bảo',4,'我保证质量没有问题。','Wǒ bǎozhèng zhìliàng méiyǒu wèntí.','Tôi đảm bảo chất lượng không có vấn đề.'],
+['数量','shùliàng','số lượng',4,'这种东西数量不多。','Zhè zhǒng dōngxi shùliàng bù duō.','Loại này số lượng không nhiều.'],
+['优惠','yōuhuì','ưu đãi',5,'买两个有优惠。','Mǎi liǎng gè yǒu yōuhuì.','Mua hai cái có ưu đãi.'],['发票','fāpiào','hóa đơn',5,'请给我开一张发票。','Qǐng gěi wǒ kāi yì zhāng fāpiào.','Làm ơn xuất cho tôi một hóa đơn.'],
+['包装','bāozhuāng','đóng gói, bao bì',5,'请帮我包装一下。','Qǐng bāng wǒ bāozhuāng yíxià.','Làm ơn gói giúp tôi.'],['退货','tuìhuò','trả hàng',5,'买错了可以退货吗？','Mǎi cuò le kěyǐ tuìhuò ma?','Mua nhầm có trả hàng được không?'],
+['讨价还价','tǎojià huánjià','mặc cả',5,'在市场里可以讨价还价。','Zài shìchǎng lǐ kěyǐ tǎojià huánjià.','Ở chợ có thể mặc cả.'],['品种','pǐnzhǒng','chủng loại',5,'这里的品种很丰富。','Zhèlǐ de pǐnzhǒng hěn fēngfù.','Chủng loại ở đây rất phong phú.'],
+['实惠','shíhuì','hời, thiết thực',5,'这个价格很实惠。','Zhège jiàgé hěn shíhuì.','Giá này rất hời.'],['产品','chǎnpǐn','sản phẩm',5,'这是我们的新产品。','Zhè shì wǒmen de xīn chǎnpǐn.','Đây là sản phẩm mới của chúng tôi.'],
+['保存','bǎocún','bảo quản, lưu giữ',5,'这个要放在冰箱里保存。','Zhège yào fàng zài bīngxiāng lǐ bǎocún.','Cái này cần bảo quản trong tủ lạnh.'],['经营','jīngyíng','kinh doanh',5,'他们经营了二十年。','Tāmen jīngyíng le èrshí nián.','Họ đã kinh doanh hai mươi năm.'],
+['信誉','xìnyù','uy tín',5,'这家小店的信誉很好。','Zhè jiā xiǎodiàn de xìnyù hěn hǎo.','Tiệm nhỏ này rất có uy tín.'],['过期','guòqī','hết hạn',5,'这个已经过期了。','Zhège yǐjīng guòqī le.','Cái này đã hết hạn rồi.'],
+['缺货','quēhuò','hết hàng',5,'这种东西现在缺货。','Zhè zhǒng dōngxi xiànzài quēhuò.','Loại này hiện đang hết hàng.'],
+['热','rè','nóng',1,'今天天气很热。','Jīntiān tiānqì hěn rè.','Hôm nay trời rất nóng.'],['冷','lěng','lạnh',1,'这杯茶太冷了。','Zhè bēi chá tài lěng le.','Cốc trà này lạnh quá rồi.'],
+['吃','chī','ăn',1,'你想吃什么？','Nǐ xiǎng chī shénme?','Bạn muốn ăn gì?'],['喝','hē','uống',1,'请喝茶。','Qǐng hē chá.','Mời uống trà.'],
+['漂亮','piàoliang','đẹp',1,'这件衣服很漂亮。','Zhè jiàn yīfu hěn piàoliang.','Chiếc áo này rất đẹp.'],['现在','xiànzài','bây giờ',1,'我现在就要。','Wǒ xiànzài jiù yào.','Tôi cần ngay bây giờ.'],
+['对不起','duìbuqǐ','xin lỗi',1,'对不起，我来晚了。','Duìbuqǐ, wǒ lái wǎn le.','Xin lỗi, tôi đến muộn.'],['没关系','méi guānxi','không sao',1,'没关系，慢慢来。','Méi guānxi, mànmàn lái.','Không sao, cứ từ từ.'],
+['一点儿','yìdiǎnr','một chút',1,'请给我一点儿水。','Qǐng gěi wǒ yìdiǎnr shuǐ.','Làm ơn cho tôi một chút nước.'],['再见','zàijiàn','tạm biệt',1,'明天再见。','Míngtiān zàijiàn.','Mai gặp lại.'],
+['点','diǎn','gọi (món)',1,'我想点两个菜。','Wǒ xiǎng diǎn liǎng gè cài.','Tôi muốn gọi hai món.'],
+['服务员','fúwùyuán','nhân viên phục vụ',2,'服务员，请过来一下。','Fúwùyuán, qǐng guòlái yíxià.','Phục vụ ơi, làm ơn lại đây một chút.'],['等','děng','đợi',2,'请等一下。','Qǐng děng yíxià.','Xin đợi một chút.'],
+['已经','yǐjīng','đã',2,'我已经吃完了。','Wǒ yǐjīng chī wán le.','Tôi đã ăn xong rồi.'],['慢','màn','chậm',2,'请慢一点儿说。','Qǐng màn yìdiǎnr shuō.','Làm ơn nói chậm một chút.'],
+['别','bié','đừng',2,'别客气。','Bié kèqi.','Đừng khách sáo.'],['黑','hēi','đen',2,'我要黑色的。','Wǒ yào hēisè de.','Tôi lấy màu đen.'],
+['长','cháng','dài',2,'这条裤子太长了。','Zhè tiáo kùzi tài cháng le.','Chiếc quần này dài quá.'],['旁边','pángbiān','bên cạnh',2,'茶在杯子旁边。','Chá zài bēizi pángbiān.','Trà ở bên cạnh cái cốc.'],
+['可以','kěyǐ','có thể, được',2,'我可以坐这里吗？','Wǒ kěyǐ zuò zhèlǐ ma?','Tôi ngồi đây được không?'],
+['欢迎','huānyíng','chào mừng',3,'欢迎光临！','Huānyíng guānglín!','Kính chào quý khách!'],['饿','è','đói',3,'我很饿，想吃面条。','Wǒ hěn è, xiǎng chī miàntiáo.','Tôi rất đói, muốn ăn mì.'],
+['渴','kě','khát',3,'我渴了，想喝水。','Wǒ kě le, xiǎng hē shuǐ.','Tôi khát rồi, muốn uống nước.'],['饱','bǎo','no',3,'我已经饱了。','Wǒ yǐjīng bǎo le.','Tôi no rồi.'],
+['马上','mǎshàng','ngay lập tức',3,'菜马上就来。','Cài mǎshàng jiù lái.','Món sẽ đến ngay.'],['一会儿','yíhuìr','một lát',3,'请等一会儿。','Qǐng děng yíhuìr.','Xin đợi một lát.'],
+['着急','zháojí','sốt ruột',3,'别着急，马上好。','Bié zháojí, mǎshàng hǎo.','Đừng sốt ruột, xong ngay đây.'],['经常','jīngcháng','thường xuyên',3,'他经常来我们店。','Tā jīngcháng lái wǒmen diàn.','Anh ấy thường đến quán chúng tôi.'],
+['热情','rèqíng','nhiệt tình',3,'老板很热情。','Lǎobǎn hěn rèqíng.','Ông chủ rất nhiệt tình.'],['黄','huáng','vàng',3,'我想要黄色的。','Wǒ xiǎng yào huángsè de.','Tôi muốn cái màu vàng.'],
+['蓝','lán','xanh dương',3,'这件衣服是蓝色的。','Zhè jiàn yīfu shì lánsè de.','Chiếc áo này màu xanh dương.'],['旧','jiù','cũ',3,'这把椅子有点儿旧。','Zhè bǎ yǐzi yǒudiǎnr jiù.','Chiếc ghế này hơi cũ.'],
+['可爱','kě’ài','dễ thương',3,'这只熊猫很可爱。','Zhè zhī xióngmāo hěn kě’ài.','Con gấu trúc này rất dễ thương.'],['舒服','shūfu','thoải mái',3,'这里的座位很舒服。','Zhèlǐ de zuòwèi hěn shūfu.','Chỗ ngồi ở đây rất thoải mái.'],
+['短','duǎn','ngắn',3,'这条裙子有点儿短。','Zhè tiáo qúnzi yǒudiǎnr duǎn.','Chiếc váy này hơi ngắn.'],['刚才','gāngcái','vừa nãy',3,'刚才有人找你。','Gāngcái yǒu rén zhǎo nǐ.','Vừa nãy có người tìm bạn.'],
+['餐厅','cāntīng','nhà hàng',4,'这家餐厅很有名。','Zhè jiā cāntīng hěn yǒumíng.','Nhà hàng này rất nổi tiếng.'],['厨房','chúfáng','nhà bếp',4,'厨房里很热。','Chúfáng lǐ hěn rè.','Trong bếp rất nóng.'],
+['座位','zuòwèi','chỗ ngồi',4,'这里还有座位吗？','Zhèlǐ hái yǒu zuòwèi ma?','Ở đây còn chỗ ngồi không?'],['全部','quánbù','toàn bộ',4,'这些全部都要。','Zhèxiē quánbù dōu yào.','Những thứ này tôi lấy hết.'],
+['另外','lìwài','ngoài ra',4,'另外，再来一杯茶。','Lìwài, zài lái yì bēi chá.','Ngoài ra, cho thêm một cốc trà.'],['够','gòu','đủ',4,'这些够吗？','Zhèxiē gòu ma?','Từng này đủ không?'],
+['剩','shèng','còn thừa',4,'只剩一个了。','Zhǐ shèng yí gè le.','Chỉ còn lại một cái.'],['重','zhòng','nặng',4,'这个箱子很重。','Zhège xiāngzi hěn zhòng.','Cái thùng này rất nặng.'],
+['轻','qīng','nhẹ',4,'这个包很轻。','Zhège bāo hěn qīng.','Cái túi này rất nhẹ.'],['脏','zāng','bẩn',4,'这个杯子有点儿脏。','Zhège bēizi yǒudiǎnr zāng.','Cái cốc này hơi bẩn.'],
+['不好意思','bù hǎoyìsi','ngại quá, xin lỗi',4,'不好意思，让您久等了。','Bù hǎoyìsi, ràng nín jiǔ děng le.','Xin lỗi, để quý khách đợi lâu.'],['减少','jiǎnshǎo','giảm bớt',4,'请减少一点儿盐。','Qǐng jiǎnshǎo yìdiǎnr yán.','Làm ơn giảm bớt muối một chút.'],
+['增加','zēngjiā','tăng thêm',4,'请增加一个座位。','Qǐng zēngjiā yí gè zuòwèi.','Làm ơn thêm một chỗ ngồi.'],['缺少','quēshǎo','thiếu',4,'我们缺少人手。','Wǒmen quēshǎo rénshǒu.','Chúng tôi thiếu nhân lực.'],
+['稍微','shāowēi','hơi, một chút',4,'请稍微等一下。','Qǐng shāowēi děng yíxià.','Xin đợi một chút.'],['温度','wēndù','nhiệt độ',4,'汤的温度刚刚好。','Tāng de wēndù gānggāng hǎo.','Nhiệt độ của canh vừa đúng.'],
+['热闹','rènao','náo nhiệt',4,'晚上这里很热闹。','Wǎnshang zhèlǐ hěn rènao.','Buổi tối ở đây rất náo nhiệt.'],['耐心','nàixīn','kiên nhẫn',4,'请再耐心等一会儿。','Qǐng zài nàixīn děng yíhuìr.','Xin kiên nhẫn đợi thêm một lát.'],
+['道歉','dàoqiàn','xin lỗi',4,'我要向你道歉。','Wǒ yào xiàng nǐ dàoqiàn.','Tôi muốn xin lỗi bạn.'],['整理','zhěnglǐ','sắp xếp',4,'我在整理货架。','Wǒ zài zhěnglǐ huòjià.','Tôi đang sắp xếp kệ hàng.'],
+['收拾','shōushi','dọn dẹp',4,'服务员正在收拾桌子。','Fúwùyuán zhèngzài shōushi zhuōzi.','Nhân viên đang dọn bàn.'],
+['推荐','tuījiàn','giới thiệu, gợi ý',5,'你能推荐一道菜吗？','Nǐ néng tuījiàn yí dào cài ma?','Bạn gợi ý giúp một món được không?'],['特色','tèsè','đặc sắc',5,'这是我们店的特色菜。','Zhè shì wǒmen diàn de tèsè cài.','Đây là món đặc sản của quán.'],
+['薄','báo','mỏng',5,'这件外套太薄了。','Zhè jiàn wàitào tài báo le.','Chiếc áo khoác này mỏng quá.'],['信用卡','xìnyòngkǎ','thẻ tín dụng',5,'可以用信用卡吗？','Kěyǐ yòng xìnyòngkǎ ma?','Có thể dùng thẻ tín dụng không?'],
+['招待','zhāodài','tiếp đãi',5,'我们热情招待每一位客人。','Wǒmen rèqíng zhāodài měi yí wèi kèrén.','Chúng tôi tiếp đãi nhiệt tình từng vị khách.'],['满足','mǎnzú','đáp ứng, thoả mãn',5,'我们尽量满足客人的要求。','Wǒmen jǐnliàng mǎnzú kèrén de yāoqiú.','Chúng tôi cố gắng đáp ứng yêu cầu của khách.'],
+['服务','fúwù','phục vụ, dịch vụ',5,'这里的服务很周到。','Zhèlǐ de fúwù hěn zhōudào.','Dịch vụ ở đây rất chu đáo.'],['抱怨','bàoyuàn','phàn nàn',5,'客人抱怨上菜太慢。','Kèrén bàoyuàn shàng cài tài màn.','Khách phàn nàn lên món quá chậm.'],
+['卫生','wèishēng','vệ sinh',5,'餐厅的卫生很重要。','Cāntīng de wèishēng hěn zhòngyào.','Vệ sinh của nhà hàng rất quan trọng.'],['预订','yùdìng','đặt trước',5,'我想预订一张桌子。','Wǒ xiǎng yùdìng yì zhāng zhuōzi.','Tôi muốn đặt trước một bàn.'],
+['结账','jiézhàng','thanh toán',5,'服务员，我要结账。','Fúwùyuán, wǒ yào jiézhàng.','Phục vụ ơi, tôi muốn thanh toán.'],['分别','fēnbié','riêng biệt, lần lượt',5,'请分别包装。','Qǐng fēnbié bāozhuāng.','Làm ơn gói riêng từng thứ.']
+].map((a,i)=>({id:'w'+(i+1),han:a[0],py:a[1],vi:a[2],lv:a[3],sent:[a[4],a[5],a[6]],w:1}));
+const WBY=Object.fromEntries(WORDS.map(w=>[w.id,w]));
+const ENT=Object.assign({},BY,WBY);
+// Mẫu câu khách gọi món. {0},{1}: số lượng + lượng từ + tên món. {a}: tên món thứ nhất. {x}: món khách từ chối.
+const PATS=[
+{id:'p1',lv:1,kind:'buy',lines:1,han:'老板，我要{0}。',py:'Lǎobǎn, wǒ yào {0}.',vi:'Chủ quán, cho tôi {0}.'},
+{id:'p2',lv:1,kind:'buy',lines:1,han:'请给我{0}。',py:'Qǐng gěi wǒ {0}.',vi:'Làm ơn đưa tôi {0}.'},
+{id:'p3',lv:1,kind:'buy',lines:1,han:'我想买{0}。',py:'Wǒ xiǎng mǎi {0}.',vi:'Tôi muốn mua {0}.'},
+{id:'p4',lv:1,kind:'buy',lines:2,han:'老板，我要{0}和{1}。',py:'Lǎobǎn, wǒ yào {0} hé {1}.',vi:'Chủ quán, cho tôi {0} và {1}.'},
+{id:'p5',lv:1,kind:'ask',lines:1,han:'你好，有{a}吗？',py:'Nǐ hǎo, yǒu {a} ma?',vi:'Xin chào, có {a} không?'},
+{id:'p6',lv:2,kind:'buy',lines:1,han:'老板，来{0}。',py:'Lǎobǎn, lái {0}.',vi:'Chủ quán, cho {0}.'},
+{id:'p7',lv:2,kind:'except',lines:1,han:'我要{0}，不要{x}。',py:'Wǒ yào {0}, bú yào {x}.',vi:'Tôi lấy {0}, không lấy {x}.'},
+{id:'p8',lv:2,kind:'buy',lines:1,han:'请问，我可以买{0}吗？',py:'Qǐngwèn, wǒ kěyǐ mǎi {0} ma?',vi:'Xin hỏi, tôi mua {0} được không?'},
+{id:'p9',lv:2,kind:'ask',lines:1,han:'请问，你们这儿有{a}吗？',py:'Qǐngwèn, nǐmen zhèr yǒu {a} ma?',vi:'Xin hỏi, chỗ các bạn có {a} không?'},
+{id:'p10',lv:2,kind:'buy',lines:2,han:'我要{0}，还要{1}。',py:'Wǒ yào {0}, hái yào {1}.',vi:'Tôi lấy {0}, còn lấy thêm {1}.'},
+{id:'p11',lv:3,kind:'buy',lines:2,han:'先来{0}，再来{1}。',py:'Xiān lái {0}, zài lái {1}.',vi:'Cho {0} trước, rồi cho thêm {1}.'},
+{id:'p12',lv:3,kind:'buy',lines:1,han:'帮我拿{0}，谢谢。',py:'Bāng wǒ ná {0}, xièxie.',vi:'Lấy giúp tôi {0}, cảm ơn.'},
+{id:'p13',lv:3,kind:'buy',lines:1,han:'我的朋友喜欢{a}，给我{0}吧。',py:'Wǒ de péngyou xǐhuan {a}, gěi wǒ {0} ba.',vi:'Bạn tôi thích {a}, cho tôi {0} nhé.'},
+{id:'p14',lv:3,kind:'except',lines:1,han:'我不要{x}，给我{0}吧。',py:'Wǒ bú yào {x}, gěi wǒ {0} ba.',vi:'Tôi không lấy {x}, cho tôi {0} nhé.'},
+{id:'p15',lv:3,kind:'buy',lines:1,han:'我打算买{0}。',py:'Wǒ dǎsuàn mǎi {0}.',vi:'Tôi định mua {0}.'},
+{id:'p16',lv:4,kind:'buy',lines:1,han:'麻烦你给我{0}，我要带回家。',py:'Máfan nǐ gěi wǒ {0}, wǒ yào dài huí jiā.',vi:'Phiền bạn đưa tôi {0}, tôi mang về nhà.'},
+{id:'p17',lv:4,kind:'ask',lines:1,han:'如果有{a}的话，我想买{0}。',py:'Rúguǒ yǒu {a} dehuà, wǒ xiǎng mǎi {0}.',vi:'Nếu có {a} thì tôi muốn mua {0}.'},
+{id:'p18',lv:4,kind:'buy',lines:1,han:'听说你们的{a}很不错，给我来{0}吧。',py:'Tīngshuō nǐmen de {a} hěn búcuò, gěi wǒ lái {0} ba.',vi:'Nghe nói {a} của các bạn rất ổn, cho tôi {0} nhé.'},
+{id:'p19',lv:4,kind:'buy',lines:1,han:'请把{0}包好，我要送给朋友。',py:'Qǐng bǎ {0} bāo hǎo, wǒ yào sòng gěi péngyou.',vi:'Hãy gói {0} cẩn thận, tôi muốn tặng bạn.'},
+{id:'p20',lv:4,kind:'buy',lines:2,han:'我先买{0}，然后再买{1}。',py:'Wǒ xiān mǎi {0}, ránhòu zài mǎi {1}.',vi:'Tôi mua {0} trước, sau đó mua thêm {1}.'},
+{id:'p21',lv:5,kind:'buy',lines:2,han:'我不但要{0}，而且还要{1}。',py:'Wǒ búdàn yào {0}, érqiě hái yào {1}.',vi:'Tôi không chỉ lấy {0}, mà còn lấy {1}.'},
+{id:'p22',lv:5,kind:'buy',lines:1,han:'虽然{a}有点儿贵，但是我还是要{0}。',py:'Suīrán {a} yǒudiǎnr guì, dànshì wǒ háishi yào {0}.',vi:'Tuy {a} hơi đắt, nhưng tôi vẫn lấy {0}.'},
+{id:'p23',lv:5,kind:'except',lines:1,han:'与其买{x}，不如买{0}。',py:'Yǔqí mǎi {x}, bùrú mǎi {0}.',vi:'Thà mua {0} còn hơn mua {x}.'},
+{id:'p24',lv:5,kind:'buy',lines:2,han:'既然来了，就给我{0}和{1}吧。',py:'Jìrán lái le, jiù gěi wǒ {0} hé {1} ba.',vi:'Đã đến rồi thì cho tôi {0} và {1} nhé.'},
+{id:'p25',lv:5,kind:'ask',lines:1,han:'请问，{a}还有货吗？如果有，我要{0}。',py:'Qǐngwèn, {a} hái yǒu huò ma? Rúguǒ yǒu, wǒ yào {0}.',vi:'Xin hỏi {a} còn hàng không? Nếu còn thì tôi lấy {0}.'},
+{id:'p26',lv:1,kind:'buy',lines:1,han:'给我{0}，谢谢。',py:'Gěi wǒ {0}, xièxie.',vi:'Cho tôi {0}, cảm ơn.'},
+{id:'p27',lv:1,kind:'buy',lines:1,han:'我要{0}，快一点。',py:'Wǒ yào {0}, kuài yìdiǎn.',vi:'Tôi lấy {0}, nhanh một chút.'},
+{id:'p28',lv:2,kind:'buy',lines:2,han:'请给我{0}和{1}，谢谢。',py:'Qǐng gěi wǒ {0} hé {1}, xièxie.',vi:'Làm ơn cho tôi {0} và {1}, cảm ơn.'},
+{id:'p29',lv:2,kind:'ask',lines:1,han:'你们有{a}吗？我想买{0}。',py:'Nǐmen yǒu {a} ma? Wǒ xiǎng mǎi {0}.',vi:'Các bạn có {a} không? Tôi muốn mua {0}.'},
+{id:'p30',lv:2,kind:'except',lines:1,han:'不要{x}，我要{0}。',py:'Bú yào {x}, wǒ yào {0}.',vi:'Không lấy {x}, tôi lấy {0}.'},
+{id:'p31',lv:3,kind:'buy',lines:1,han:'我现在就要{0}。',py:'Wǒ xiànzài jiù yào {0}.',vi:'Tôi cần {0} ngay bây giờ.'},
+{id:'p32',lv:3,kind:'buy',lines:1,han:'马上给我{0}，我很着急。',py:'Mǎshàng gěi wǒ {0}, wǒ hěn zháojí.',vi:'Đưa tôi {0} ngay, tôi đang vội.'},
+{id:'p33',lv:3,kind:'except',lines:1,han:'我要{0}，但是不要{x}。',py:'Wǒ yào {0}, dànshì bú yào {x}.',vi:'Tôi lấy {0}, nhưng không lấy {x}.'},
+{id:'p34',lv:3,kind:'ask',lines:1,han:'请问，{a}还有吗？',py:'Qǐngwèn, {a} hái yǒu ma?',vi:'Xin hỏi, {a} còn không?'},
+{id:'p35',lv:3,kind:'except',lines:1,han:'我不喜欢{x}，所以要{0}。',py:'Wǒ bù xǐhuan {x}, suǒyǐ yào {0}.',vi:'Tôi không thích {x}, nên lấy {0}.'},
+{id:'p36',lv:3,kind:'buy',lines:1,han:'这是给孩子的，请给我{0}。',py:'Zhè shì gěi háizi de, qǐng gěi wǒ {0}.',vi:'Cái này cho con, làm ơn đưa tôi {0}.'},
+{id:'p37',lv:4,kind:'buy',lines:2,han:'麻烦你，我要{0}，另外再要{1}。',py:'Máfan nǐ, wǒ yào {0}, lìwài zài yào {1}.',vi:'Phiền bạn, tôi lấy {0}, ngoài ra lấy thêm {1}.'},
+{id:'p38',lv:4,kind:'ask',lines:1,han:'如果{a}还有货，请给我{0}。',py:'Rúguǒ {a} hái yǒu huò, qǐng gěi wǒ {0}.',vi:'Nếu {a} còn hàng, làm ơn đưa tôi {0}.'},
+{id:'p39',lv:5,kind:'buy',lines:1,han:'尽管{a}不便宜，我还是决定买{0}。',py:'Jǐnguǎn {a} bù piányi, wǒ háishi juédìng mǎi {0}.',vi:'Dù {a} không rẻ, tôi vẫn quyết định mua {0}.'},
+{id:'p40',lv:5,kind:'buy',lines:1,han:'为了招待朋友，我打算买{0}。',py:'Wèile zhāodài péngyou, wǒ dǎsuàn mǎi {0}.',vi:'Để chiêu đãi bạn bè, tôi định mua {0}.'},
+{id:'p41',lv:5,kind:'buy',lines:1,han:'你们店的{a}质量不错，我要{0}。',py:'Nǐmen diàn de {a} zhìliàng búcuò, wǒ yào {0}.',vi:'{a} của quán các bạn chất lượng khá tốt, tôi lấy {0}.'},
+{id:'p42',lv:5,kind:'except',lines:1,han:'我对{x}不太满意，所以换成{0}。',py:'Wǒ duì {x} bú tài mǎnyì, suǒyǐ huànchéng {0}.',vi:'Tôi không hài lòng lắm với {x}, nên đổi sang {0}.'},
+{id:'p43',lv:5,kind:'ask',lines:1,han:'请问{a}是不是已经卖完了？如果还有，来{0}。',py:'Qǐngwèn {a} shì bu shì yǐjīng mài wán le? Rúguǒ hái yǒu, lái {0}.',vi:'Xin hỏi {a} có phải đã bán hết rồi không? Nếu còn thì cho {0}.'}
+];
+const TIERS=[null,{name:'Quán nhỏ',rep:0},{name:'Quán khang trang',rep:200},{name:'Nhà hàng chợ đêm',rep:550},{name:'Nhà hàng lớn',rep:1100},{name:'Nhà hàng sao',rep:1900}];
+const FACES=['👵','👨','👩','🧓','👦','👧','👨‍🍳','👩‍🎓','👷','🧑‍💼'];
+const KEY='sapchodem.v1';
+const dayTotal=()=>G.tier<3?8:G.tier<5?10:12;   // số khách mỗi ngày
+const slotsNow=()=>G.day<2?1:G.day<4?2:G.tier<4?3:4;   // số bàn phục vụ cùng lúc
+const fresh=()=>({day:1,money:60,rep:0,tier:1,stock:{},words:{},taught:[],pats:[],pc:{},learn:{day:0,n:0},tea:0,pace:1});
+let G=fresh(), D=null, R=null;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.day)G=Object.assign(fresh(),s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}};
+const $=id=>document.getElementById(id);
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const unlocked=()=>ITEMS.filter(i=>i.tier<=G.tier&&G.taught.includes(i.id));
+const stock=id=>G.stock[id]||0;
+const word=id=>G.words[id]||(G.words[id]={days:[]});
+const level=id=>{const w=G.words[id];return !w?0:w.days.length>=3?3:w.days.length?2:1};
+
+// ---------- tương thích trình duyệt cũ
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
+ const [a,b=a,c=a,d=b]=[].concat(r);this.moveTo(x+a,y);this.arcTo(x+w,y,x+w,y+h,b);this.arcTo(x+w,y+h,x,y+h,c);this.arcTo(x,y+h,x,y,d);this.arcTo(x,y,x+w,y,a);this.closePath()};
+try{speechSynthesis.getVoices()}catch(e){}
+let warned=false;
+// ---------- giọng đọc (dùng giọng tiếng Trung có sẵn trên máy)
+function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.85;
+const all=speechSynthesis.getVoices(),v=all.find(v=>/zh[-_]CN/i.test(v.lang))||all.find(v=>/^zh/i.test(v.lang));
+if(!v&&all.length&&!warned){warned=true;toast('Máy chưa cài giọng tiếng Trung. Dùng nút Pinyin để đọc.')}if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+
+// số 1–99 đọc bằng chữ Hán
+function cn(n){const d='零一二三四五六七八九';if(n===2)return'两';if(n<10)return d[n];
+ if(n<100){const t=Math.floor(n/10),u=n%10;return(t>1?d[t]:'')+'十'+(u?d[u]:'')}
+ const h=Math.floor(n/100),r=n%100,hs=(h===2?'两':d[h])+'百';
+ if(!r)return hs;if(r<10)return hs+'零'+d[r];return hs+d[Math.floor(r/10)]+'十'+(r%10?d[r%10]:'')}
+
+function show(html){$('s').innerHTML=html;const st=$('stage');if(st)st.appendChild(cv);document.querySelector('.awning').hidden=!!(st&&(SC.type==='shop'||SC.type==='dine'))}
+const hud=()=>`<div class="hud"><span>Ngày <b>${G.day}</b></span><span>Vốn <b id="mn">¥${G.money}</b></span><span>Uy tín <b id="rp">${G.rep}</b></span></div>`;
+
+// ---------- đồ hoạ: một canvas dùng chung, vẽ lại mỗi khung hình
+const cv=document.createElement('canvas');cv.id='cv';const cx=cv.getContext('2d');
+const SKIN=['#ffdcc0','#f2c29b','#d99a6c'],HAIR=['#2b1d18','#6b3f24','#c9822f','#3a3f8f','#d8597a'],SHIRT=['#e23d3d','#3fbf8f','#4a7dff','#ffc94d','#9b5de5','#f4f0e6'],STYLE=['Ngắn','Búi','Đuôi ngựa','Nón lá'];
+const randLook=()=>({skin:rnd(3),hair:rnd(5),shirt:rnd(6),style:rnd(4)});
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rr=(x,y,w,h,r,c)=>{cx.fillStyle=c;cx.beginPath();cx.roundRect(x,y,w,h,r);cx.fill()};
+const dot=(x,y,r,c)=>{cx.fillStyle=c;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()};
+const txt=(t,x,y,size,c='#fdf6e6',f="'Noto Sans SC',sans-serif")=>{cx.fillStyle=c;cx.font=`700 ${size}px ${f}`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,x,y)};
+
+// nhân vật chibi: (x,y) là điểm giữa hai bàn chân
+function drawChar(x,y,l,{t=0,walk=false,dir=1,s=1,mood=''}={}){
+ const sw=walk?Math.sin(t*11):0,bob=walk?Math.abs(Math.cos(t*11))*3:Math.sin(t*2.5)*1.2,H=HAIR[l.hair];
+ cx.save();cx.translate(x,y);cx.scale(s,s);
+ cx.fillStyle='#0004';cx.beginPath();cx.ellipse(0,0,18,4,0,0,7);cx.fill();
+ cx.scale(dir,1);
+ for(const k of[-1,1]){cx.save();cx.translate(k*6,-16);cx.rotate(sw*k*.55);rr(-4,0,8,15,3,'#2c3158');rr(-4,11,11,6,3,'#171a30');cx.restore()}
+ cx.translate(0,-bob);
+ if(l.style===2)rr(-22,-58+sw*2,9,26,5,H);
+ rr(-13,-38,26,26,9,SHIRT[l.shirt]);
+ for(const k of[-1,1]){cx.save();cx.translate(k*13,-34);cx.rotate(-sw*k*.6-k*.15);rr(-3.5,0,7,17,4,SHIRT[l.shirt]);dot(0,18,3.8,SKIN[l.skin]);cx.restore()}
+ dot(0,-55,19,H);dot(2,-52,16,SKIN[l.skin]);
+ cx.fillStyle=H;cx.beginPath();cx.arc(0,-58,18,Math.PI,0);cx.quadraticCurveTo(8,-62,-18,-52);cx.fill();
+ if(l.style===1)dot(-4,-77,8,H);
+ if(l.style===3){cx.fillStyle='#e9cf8b';cx.beginPath();cx.moveTo(-28,-62);cx.lineTo(0,-86);cx.lineTo(28,-62);cx.quadraticCurveTo(0,-70,-28,-62);cx.fill()}
+ const blink=(t*1.3+x*.01)%3.2<.12;
+ for(const ex of[-3,10]){blink?rr(ex-2,-52,5,1.6,1,'#2a1d14'):dot(ex,-52,2.4,'#2a1d14')}
+ dot(-7,-46,3,'#ff7a7a66');dot(14,-46,3,'#ff7a7a66');
+ cx.strokeStyle='#7a2c24';cx.lineWidth=1.8;cx.beginPath();
+ mood==='bad'?cx.arc(4,-42,4,Math.PI*1.15,Math.PI*1.85):cx.arc(4,-47,mood==='ok'?5:3.5,.2,Math.PI-.2);cx.stroke();
+ cx.restore();
+}
+function lantern(x,y,t,s=1){
+ cx.save();cx.translate(x,y);cx.rotate(Math.sin(t*1.8+x)*.12);cx.scale(s,s);
+ rr(-1,0,2,8,1,'#c9a24a');const g=cx.createRadialGradient(0,19,2,0,19,30);g.addColorStop(0,'#ffb34766');g.addColorStop(1,'#ffb34700');dot(0,19,30,g);
+ cx.fillStyle='#e23d3d';cx.beginPath();cx.ellipse(0,19,12,11,0,0,7);cx.fill();
+ rr(-7,7,14,3,1,'#ffc94d');rr(-7,28,14,3,1,'#ffc94d');rr(-1,31,2,9,1,'#ffc94d');cx.restore();
+}
+function sky(W,H,t,cam){
+ const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0c1033');g.addColorStop(1,'#3a2a66');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ for(let i=0;i<40;i++){cx.globalAlpha=.35+.35*Math.sin(t*2+i*1.7);dot((i*97)%Math.max(1,W),(i*53)%(H*.5),i%7?1:1.8,'#fff')}cx.globalAlpha=1;
+ dot(W-46,44,20,'#ffe9a8');dot(W-38,38,17,'#12163b');
+ for(let i=-1;i*90<W+90;i++){const x=i*90-(cam*.3)%90,h=50+((i+Math.floor(cam*.3/90))*37%60+60)%60;rr(x,H*.68-h,70,h+4,3,'#1b1d4a');
+  for(let k=0;k<3;k++)rr(x+12+k*18,H*.68-h+12,7,9,1,(i+k)%3?'#ffd87a55':'#ffffff14')}
+}
+
+// ----- phố
+const WORLD=960;
+const PLACES=[{id:'market',x:140,han:'批发市场',vi:'Chợ sỉ',c:'#2f7d68'},{id:'stall',x:380,han:'夜市餐馆',vi:'Nhà hàng của bạn',c:'#b8332f'},{id:'tea',x:610,han:'茶馆',vi:'Quán trà ôn từ',c:'#7a4a2a'},{id:'pet',x:830,han:'宠物店',vi:'Tiệm thú cưng',c:'#7b4ba3'}];
+let SC={type:'none'},ME={x:380,dir:1,walk:false,target:null,go:null,key:0},T=0;
+const PETS={cat:['🐈','猫','māo','mèo',60],dog:['🐕','狗','gǒu','chó',90],rabbit:['🐇','兔子','tùzi','thỏ',120]};
+const WALKERS=[0,1,2].map(i=>({x:i*340+60,v:(i%2?-1:1)*(22+i*7),look:randLook()}));
+function building(p,x,gy,t){
+ const w=170,h=Math.min(150,gy-70),top=gy-h;
+ rr(x-w/2,top,w,h,4,p.c);rr(x-w/2,top,w,h,4,'#0002');
+ cx.fillStyle='#232750';cx.beginPath();cx.moveTo(x-w/2-20,top-6);cx.quadraticCurveTo(x-w/2+8,top+4,x-w/2+20,top-30);cx.lineTo(x+w/2-20,top-30);cx.quadraticCurveTo(x+w/2-8,top+4,x+w/2+20,top-6);cx.lineTo(x+w/2,top+10);cx.lineTo(x-w/2,top+10);cx.fill();
+ rr(x-62,top+16,124,30,4,'#fff4da');txt(p.han,x,top+32,18,'#8a1f1c');
+ rr(x-26,gy-66,52,66,4,'#ffd87a');rr(x-1,gy-66,2,66,0,'#a5682f');
+ for(const k of[-58,58]){rr(x+k-18,gy-60,36,34,4,'#ffe7a8');rr(x+k-1,gy-60,2,34,0,'#a5682f')}
+ for(let i=0;i<8;i++)rr(x-w/2+i*w/8,gy-80,w/8,13,[0,0,7,7],i%2?'#fff4da':'#e23d3d');
+ lantern(x-w/2+10,top+8,t);lantern(x+w/2-10,top+8,t);
+}
+function street(W,H,dt){
+ const k=SC.k=Math.max(.8,Math.min(1.6,H/330));cx.scale(k,k);W/=k;H/=k;
+ const gy=H-58;
+ if(SC.demo){ME.walk=true;ME.x+=ME.dir*55*dt;if(ME.x>WORLD-60)ME.dir=-1;if(ME.x<60)ME.dir=1}
+ else{let v=ME.key;if(!v&&ME.target!=null)v=Math.sign(ME.target-ME.x);
+  ME.walk=!!v;if(v){ME.dir=v;ME.x=Math.max(30,Math.min(WORLD-30,ME.x+v*170*dt));
+   if(!ME.key&&Math.abs(ME.target-ME.x)<4){ME.target=null;ME.walk=false;const g=ME.go;ME.go=null;if(g){enter(g);return}}}}
+ const cam=W>=WORLD?(WORLD-W)/2:Math.max(0,Math.min(WORLD-W,ME.x-W/2));SC.cam=cam;
+ sky(W,H,T,cam);
+ cx.save();cx.translate(-cam,0);
+ for(const p of PLACES)building(p,p.x,gy,T);
+ rr(cam,gy,W,58,0,'#4a4470');rr(cam,gy,W,6,0,'#8b84b8');
+ for(let x=Math.floor(cam/46)*46;x<cam+W;x+=46)rr(x,gy+28,26,4,2,'#6d66a0');
+ cx.strokeStyle='#0008';cx.lineWidth=1.5;cx.beginPath();for(let x=0;x<WORLD;x+=120){cx.moveTo(x,22);cx.quadraticCurveTo(x+60,48,x+120,22)}cx.stroke();
+ for(let i=0;i<32;i++){const x=i*30+15,u=(x%120)/120;cx.globalAlpha=.6+.4*Math.sin(T*3+i);dot(x,22+52*u*(1-u),3,['#ffc94d','#ff6b6b','#63e6be'][i%3])}cx.globalAlpha=1;
+ for(const n of WALKERS){n.x=(n.x+n.v*dt+WORLD+80)%(WORLD+80);drawChar(n.x-40,gy+14,n.look,{t:T*.6,walk:true,dir:Math.sign(n.v),s:.72})}
+ const near=PLACES.find(p=>Math.abs(p.x-ME.x)<55);
+ if(!SC.demo){const hint=PLACES.find(p=>p.id===SC.hint);if(hint){const y=gy-190+Math.sin(T*5)*6,yy=Math.max(52,y);txt('▼',hint.x,yy,26,'#ffc94d')}}
+ drawChar(ME.x,gy+34,G.look||{skin:0,hair:0,shirt:0,style:0},{t:T,walk:ME.walk,dir:ME.dir});
+ if(G.pet)txt(PETS[G.pet][0],ME.x-ME.dir*40,gy+22-(ME.walk?Math.abs(Math.sin(T*9))*9:0),28);
+ cx.restore();
+ if(!SC.demo){const b=$('enter'),id=near?near.id:'';if(b&&b.dataset.id!==id){b.dataset.id=id;b.disabled=!near;b.textContent=near?'Vào '+near.vi:'Đi tới một cửa tiệm'}}
+}
+
+// ----- trong sạp: khách đi vào, đi ra, trộm
+let SH={c:null,thief:null};
+function shopScene(W,H,dt){
+ const k=SC.k=Math.max(.7,Math.min(2.4,H/170,W/260));cx.scale(k,k);W/=k;H/=k;
+ rr(0,0,W,H,0,'#5b2f2a');
+ for(let x=0;x<W;x+=28)rr(x,0,14,H,0,'#0000001c');
+ rr(W-70,H-128,58,104,[29,29,0,0],'#141a44');for(let i=0;i<8;i++)dot(W-62+(i*19)%44,H-112+(i*31)%70,1.2,'#fff');
+ rr(W/2-70,8,140,28,6,'#fff4da');txt('欢迎光临',W/2,23,17,'#8a1f1c');
+ lantern(28,4,T,.9);lantern(W-28,4,T,.9);
+ for(let y=H-150,row=0;y>70;y-=52,row++){rr(12,y,W-100,6,2,'#8a5231');for(let x=26,i=row;x<W-110;x+=34,i++)txt(['🏺','🍶','🥫','🧺','🍯'][i%5],x,y-12,20)}
+ rr(0,H-24,W,24,0,'#8b6a4f');
+ const me=W*.2;drawChar(me,H-24,G.look,{t:T,mood:SH.c?.mood});
+ rr(me-48,H-42,96,42,6,'#8a5231');rr(me-52,H-48,104,9,4,'#c98a52');txt('🥟',me-28,H-58,20);txt('🍵',me+30,H-58,20);
+ for(let i=0;i<3;i++){const p=(T*.6+i/3)%1;cx.globalAlpha=(1-p)*.5;dot(me-28+Math.sin(T*3+i*2)*4,H-68-p*24,3+p*3,'#fff')}cx.globalAlpha=1;
+ if(G.pet)txt(PETS[G.pet][0],me+74,H-14+Math.sin(T*3)*2,26);
+ const c=SH.c;
+ if(c){if(c.x==null)c.x=W+40;const goal=c.leaving?W+50:W*.6,d=goal-c.x,step=130*dt,walking=Math.abs(d)>step;
+  c.x=walking?c.x+Math.sign(d)*step:goal;
+  if(!walking&&!c.here&&!c.leaving){c.here=true;c.cb&&c.cb()}
+  drawChar(c.x,H-10,c.look,{t:T,walk:walking,dir:walking?Math.sign(d):-1,s:1.05,mood:c.mood});
+  if(c.mood){const y=H-108-Math.sin(T*5)*4;txt(c.mood==='ok'?'❤️':'💢',c.x+24,y,22);if(c.mood==='ok'&&c.leaving)txt('🛍️',c.x+20,H-32,22)}
+  else if(!walking)txt('💬',c.x+26,H-100+Math.sin(T*4)*3,22);
+ }
+ const h=SH.thief;
+ if(h){h.t+=dt;
+  if(h.caught){h.hit+=dt;drawChar(h.x,H-6,h.look,{t:T,mood:'bad'});txt('✋ Bắt được!',h.x,H-104,16,'#63e6be');if(h.hit>1.2)SH.thief=null}
+  else{const back=h.t>2.6;h.x=back?W*.45-(h.t-2.6)*150:-30+Math.min(1,h.t/2.6)*(W*.45+30);
+   drawChar(h.x,H-6,h.look,{t:T*(back?1.4:.6),walk:true,dir:back?-1:1});rr(h.x-12,H-62,28,9,3,'#111');txt(back?'💰':'🤫',h.x+22,H-90,20);
+   rr(W/2-100,42,200,26,13,Math.sin(T*10)>0?'#e23d3d':'#a82525');txt('抓小偷! Chạm để bắt trộm',W/2,56,13);
+   if(back&&h.x<-30){SH.thief=null;const lost=Math.min(5,G.money);G.money-=lost;save();if($('mn'))$('mn').textContent='¥'+G.money;toast(`Trộm lấy mất ¥${lost}`)}}
+ }
+}
+function lookScene(W,H,dt){
+ sky(W,H,T,0);rr(0,H-40,W,40,0,'#4a4470');lantern(40,0,T);lantern(W-40,0,T);
+ drawChar(W/2,H-22,G.look,{t:T,walk:true,s:Math.min(2.2,(H-50)/90)});
+}
+let last=0;
+function loop(ms){
+ const dt=Math.min(.05,(ms-last)/1000||0);last=ms;T+=dt;
+ const W=cv.clientWidth,H=cv.clientHeight,r=Math.min(2,window.devicePixelRatio||1);
+ if(cv.isConnected&&W&&H){
+  if(cv.width!==Math.round(W*r)||cv.height!==Math.round(H*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r)}
+  cx.setTransform(r,0,0,r,0,0);
+  ({street,shop:shopScene,dine:dineScene,look:lookScene}[SC.type]||(()=>{}))(W,H,dt);
+ }
+ requestAnimationFrame(loop);
+}
+cv.addEventListener('pointerdown',e=>{
+ const b=cv.getBoundingClientRect(),x=e.clientX-b.left;
+ if(SC.type==='street'&&!SC.demo){const wx=x/(SC.k||1)+SC.cam,p=PLACES.find(p=>Math.abs(p.x-wx)<80);ME.target=p?p.x:wx;ME.go=p?p.id:null;if(p&&Math.abs(p.x-ME.x)<4){ME.go=null;ME.target=null;enter(p.id)}}
+ if(SC.type==='dine'&&SV&&!SV.paused){const lx=x/(SC.k||1),c=SV.cs.filter(c=>c.state==='wait').find(c=>Math.abs(c.x-lx)<32);if(c)svSelect(c.id)}
+ const h=SH.thief;if((SC.type==='shop'||SC.type==='dine')&&h&&!h.caught&&Math.abs(x/(SC.k||1)-h.x)<55){h.caught=true;h.hit=0;G.money+=5;G.rep+=5;save();$('mn')&&($('mn').textContent='¥'+G.money);sfx('coin');toast('Bắt được trộm: +¥5, +5 uy tín')}
+});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')ME.key=-1;if(e.key==='ArrowRight')ME.key=1;if(ME.key){ME.target=ME.go=null}});
+addEventListener('keyup',e=>{if(e.key.startsWith('Arrow'))ME.key=0});
+addEventListener('pointerup',()=>ME.key=0);addEventListener('pointercancel',()=>ME.key=0);
+
+// ----- hiệu ứng và âm thanh
+let AC=null,mute=false;
+function sfx(k){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const seq={coin:[988,1319],bad:[220,160],win:[523,659,784,1047],tap:[600]}[k];
+ seq.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.09;o.type=k==='bad'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.15)})}catch(e){}}
+function fly(ch,x,y,dx,dy,ms,delay=0){if(calm)return;const e=document.createElement('span');e.className='fx';e.textContent=ch;e.style.left=x+'px';e.style.top=y+'px';document.body.appendChild(e);
+ e.animate([{transform:'translate(0,0) scale(.6)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-60}px) scale(1.3)`,opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(360deg)`,opacity:.2}],{duration:ms,delay,fill:'both',easing:'ease-in'}).onfinish=()=>e.remove()}
+function coins(){const a=cv.getBoundingClientRect(),m=$('mn');if(!m)return;const b=m.getBoundingClientRect(),x=a.left+a.width*.6,y=a.top+a.height*.5;for(let i=0;i<8;i++)fly('🪙',x+rnd(40)-20,y,b.left-x,b.top-y,700,i*60)}
+function confetti(){for(let i=0;i<40;i++)fly(['🎉','✨','🏮','🧧'][i%4],rnd(innerWidth),-20,rnd(120)-60,innerHeight*.9,1400+rnd(900),rnd(500))}
+function toast(t){const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+// ---------- màn mở đầu, tạo nhân vật, phố
+function title(){
+ const has=!!G.look;SC={type:'street',demo:true};SH={c:null,thief:null};
+ show(`<div style="text-align:center"><h1>Sạp chợ đêm</h1><div class="han" style="font-size:20px">夜市餐馆</div></div><div id="stage" class="big"></div>
+ <button class="go" id="start">${has?'Chơi tiếp ngày '+G.day:'Bắt đầu'}</button>
+ <div class="row"><button class="grow" id="book">Sổ từ</button>${has?'<button class="grow" id="reset">Chơi lại từ đầu</button>':''}</div>`);
+ $('start').onclick=()=>{sfx('tap');has?town():creator()}; $('book').onclick=()=>book(title);
+ if(has)$('reset').onclick=e=>{const b=e.target;if(b.dataset.sure){G=fresh();save();title()}else{b.dataset.sure=1;b.textContent='Bấm lần nữa để xoá'}};
+}
+function creator(){
+ G.look=G.look||randLook();SC={type:'look'};
+ show(`<h2>Tạo nhân vật</h2><div id="stage" class="big"></div><div class="row">
+ <button class="grow" data-k="style">Kiểu: ${STYLE[G.look.style]}</button><button class="grow" data-k="hair">Màu tóc</button><button class="grow" data-k="shirt">Màu áo</button><button class="grow" data-k="skin">Màu da</button></div>
+ <div class="row"><button id="dice">🎲 Ngẫu nhiên</button><button class="go grow" id="ok">Xong, ra phố</button></div>`);
+ const n={style:4,hair:5,shirt:6,skin:3};
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;G.look[k]=(G.look[k]+1)%n[k];sfx('tap');creator()});
+ $('dice').onclick=()=>{G.look=randLook();sfx('tap');creator()};
+ $('ok').onclick=()=>{save();confetti();sfx('win');town()};
+}
+const hasStock=()=>unlocked().some(i=>stock(i.id));
+function town(){
+ ME.target=ME.go=null;ME.key=0;SH={c:null,thief:null};
+ if(!hasStock()&&G.money<20){G.money=30;save();toast('Chủ sỉ ứng cho bạn ít vốn')}
+ SC={type:'street',hint:hasStock()?'stall':'market',cam:0};
+ show(`${hud()}<div id="stage" class="big"></div>
+ <p class="mute" style="text-align:center">${hasStock()?'Hàng đã sẵn. Vào nhà hàng để mở cửa.':'Kho trống. Qua chợ sỉ nhập hàng.'} Chạm vào cửa tiệm hoặc giữ nút để đi.</p>
+ <div class="row"><button class="pad" id="L" aria-label="Đi trái">◀</button><button class="go grow" id="enter" data-id="x" disabled>…</button><button class="pad" id="R" aria-label="Đi phải">▶</button></div>
+ <div class="row"><button class="grow" id="book">Sổ từ</button><button class="grow" id="pace">⏱ ${(PACES.find(p=>p[0]===G.pace)||PACES[1])[1]}</button><button class="grow" id="snd">${mute?'🔇 Đã tắt':'🔊 Âm thanh'}</button><button class="grow" id="home">Màn đầu</button>${document.fullscreenEnabled?'<button id="full" aria-label="Toàn màn hình">⛶</button>':''}</div>`);
+ if($('full'))$('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})};
+ for(const[id,v]of[['L',-1],['R',1]])$(id).onpointerdown=e=>{e.target.releasePointerCapture?.(e.pointerId);ME.key=v;ME.target=ME.go=null};
+ $('enter').onclick=e=>e.target.dataset.id&&enter(e.target.dataset.id);
+ $('book').onclick=()=>book(town);$('home').onclick=title;$('snd').onclick=()=>{mute=!mute;town()};$('pace').onclick=()=>{const i=PACES.findIndex(p=>p[0]===G.pace);G.pace=PACES[(i+1)%PACES.length][0];save();town()};
+}
+function enter(id){
+ sfx('tap');ME.key=0;ME.target=ME.go=null;
+ if(id==='market')return morning();
+ if(id==='tea')return tea();
+ if(id==='pet')return petShop();
+ if(!hasStock())return toast('Chưa có hàng. Qua chợ sỉ trước nhé.');
+ const go=startService;
+ const news=PATS.filter(p=>p.lv<=G.tier&&!G.pats.includes(p.id)).slice(0,3);
+ news.length?learnPat(news,0,go):go();
+}
+const pickW=(arr,w)=>{const ws=arr.map(w);let x=Math.random()*ws.reduce((a,b)=>a+b,0);for(let k=0;k<arr.length;k++){x-=ws[k];if(x<=0)return arr[k]}return arr[arr.length-1]};
+function tabs(cur,all,pool){
+ const cs=CATS.filter(c=>pool.some(i=>i.cat===c[0]));
+ return`<div class="tabs" role="tablist">${all?`<button class="tab${cur==='*'?' on':''}" data-c="*" data-l="Tất cả" aria-label="Tất cả" title="Tất cả">✨</button>`:''}${cs.map(c=>`<button class="tab${cur===c[0]?' on':''}" data-c="${c[0]}" data-l="${c[2]}" aria-label="${c[2]}" title="${c[2]}">${c[1]}</button>`).join('')}</div>`;
+}
+
+// ---------- mẫu câu mới
+const HINT={buy:'Khách gọi món: đưa đúng món và đúng số lượng.',ask:'Khách hỏi có hàng không: còn thì đưa 1 cái, hết hàng thì bấm 没有了.',except:'Khách từ chối một món: chỉ đưa món khách muốn.'};
+function sampleOrder(p){
+ const T=G.taught.map(id=>BY[id]).filter(Boolean),pi=()=>T[rnd(T.length)];
+ const a=pi();let b=pi(),g=0;while(b===a&&T.length>1&&g++<20)b=pi();
+ const lines=p.lines===2?[{item:a,n:1+rnd(2)},{item:b,n:1+rnd(2)}]:[{item:a,n:p.kind==='ask'?1:1+rnd(2)}];
+ return{pat:p,lines,neg:p.kind==='except'?b:null};
+}
+function learnPat(list,k,done){
+ const p=list[k],o=sampleOrder(p);
+ show(`<div class="tag">Mẫu câu mới ${k+1}/${list.length} · HSK ${p.lv}</div><div class="sign">
+ <div class="han pop" style="font-size:28px;font-weight:700;line-height:1.4">${orderHan(o)}</div><div style="font-size:17px">${orderPy(o)}</div>
+ <h2 style="font-size:20px">${orderVi(o)}</h2><p class="mute">${HINT[p.kind]}</p><button id="hear">🔊 Nghe</button></div>
+ <button class="go" id="next">${k+1<list.length?'Mẫu câu tiếp theo':'Mở cửa'}</button>`);
+ say(orderHan(o));$('hear').onclick=()=>say(orderHan(o));
+ $('next').onclick=()=>{if(!G.pats.includes(p.id))G.pats.push(p.id);save();k+1<list.length?learnPat(list,k+1,done):done()};
+}
+
+// ---------- học từ mới rồi nhập hàng
+const LIMIT=6;
+const untaught=()=>ITEMS.filter(i=>i.tier<=G.tier&&!G.taught.includes(i.id));
+const learnLeft=()=>G.learn.day===G.day?Math.max(0,LIMIT-G.learn.n):LIMIT;
+function morning(){
+ SC={type:'none'};
+ const need=6-G.taught.filter(id=>BY[id]).length;
+ if(need>0){const l=untaught().slice(0,need);if(l.length)return learn(l,0,()=>market({}))}
+ market({});
+}
+function learn(list,k,done){
+ const i=list[k],m=MW[i.mw];
+ show(`<div class="tag">Từ mới ${k+1}/${list.length} · HSK ${i.lv}</div><div class="sign">
+ <div class="pop" style="font-size:80px">${i.ic}</div><div class="han" style="font-size:54px;font-weight:700">${i.han}</div>
+ <div style="font-size:22px">${i.py}</div><h2>${i.vi}</h2>
+ <p class="mute">Lượng từ: <span class="han">${i.mw}</span> ${m[0]} (${m[1]})</p>
+ <button class="chat" id="ex"><b class="han" style="font-size:18px">${i.sent[0]}</b><small>${i.sent[1]}</small><small>${i.sent[2]}</small></button>
+ <button id="hear">🔊 Nghe từ</button></div><button class="go" id="next">${k+1<list.length?'Từ tiếp theo':'Xong, đi nhập hàng'}</button>`);
+ say(i.han);$('hear').onclick=()=>say(i.han);$('ex').onclick=()=>say(i.sent[0]);
+ $('next').onclick=()=>{G.taught.push(i.id);word(i.id);if(G.learn.day!==G.day)G.learn={day:G.day,n:0};G.learn.n++;save();k+1<list.length?learn(list,k+1,done):done()};
+}
+let MK={cat:'*',top:0};
+function market(cart,cat){
+ const U=unlocked();
+ if(cat===undefined)cat=MK.cat;
+ if(!(cat==='*'||U.some(i=>i.cat===cat)))cat='*';
+ MK.top=($('list')&&MK.cat===cat)?$('list').scrollTop:0;MK.cat=cat;
+ const total=()=>Object.entries(cart).reduce((s,[id,n])=>s+BY[id].cost*n,0);
+ const rest=untaught().length,can=Math.min(learnLeft(),rest),shown=U.filter(i=>cat==='*'||i.cat===cat);
+ show(`${hud()}<h2>Chợ sỉ 批发市场</h2>${tabs(cat,true,U)}<div class="scroll" id="list">${shown.map(i=>`<div class="card">
+ <span class="ic">${i.ic}</span><div class="grow"><span class="han">${i.han}</span> <span class="mute">${i.py} · ${i.vi}</span>
+ <div class="mute">HSK ${i.lv} · ¥${i.cost} → ¥${i.price} · kho ${stock(i.id)}</div></div>
+ <div class="qty"><button data-id="${i.id}" data-d="-1" aria-label="Bớt ${i.vi}" ${cart[i.id]?'':'disabled'}>−</button><output>${cart[i.id]||0}</output>
+ <button data-id="${i.id}" data-d="1" aria-label="Thêm ${i.vi}" ${total()+i.cost>G.money?'disabled':''}>+</button></div></div>`).join('')}</div>
+ ${rest?`<button id="more" ${can?'':'disabled'}>${can?`Học ${can} từ mới (còn ${rest} từ chưa học)`:`Hôm nay đã học đủ ${LIMIT} từ mới. Mai học tiếp (còn ${rest} từ)`}</button>`:''}
+ <div class="row"><button id="auto">Gợi ý</button><button class="go grow" id="open">${total()?'Nhập ¥'+total()+' và ra phố':'Ra phố'}</button></div>`);
+ $('list').scrollTop=MK.top;
+ document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)market(cart,b.dataset.c)};
+ $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;cart[id]=Math.max(0,(cart[id]||0)+ +b.dataset.d);if(+b.dataset.d>0)say(BY[id].han);market(cart,cat)};
+ if($('more'))$('more').onclick=()=>learn(untaught().slice(0,can),0,()=>market(cart,cat));
+ $('auto').onclick=()=>{const c={};let m=Math.floor(G.money*.7),added=true;
+  while(added){added=false;
+   const cand=U.filter(i=>stock(i.id)+(c[i.id]||0)<3&&i.cost<=m).sort((a,b)=>(stock(a.id)+(c[a.id]||0))-(stock(b.id)+(c[b.id]||0))||level(a.id)-level(b.id)||a.cost-b.cost);
+   if(cand.length){const i=cand[0];c[i.id]=(c[i.id]||0)+1;m-=i.cost;added=true}}
+  market(c,cat)};
+ $('open').onclick=()=>{const t=total();G.money-=t;G.spent=(G.spent||0)+t;for(const[id,n]of Object.entries(cart))G.stock[id]=stock(id)+n;save();if(t)sfx('coin');town()};
+}
+
+// ---------- quán trà: ôn từ và từ giao tiếp, mỗi ngày một lần tính điểm
+let QP=[];
+function makeQuiz(n){
+ QP=[...G.taught.map(id=>BY[id]).filter(Boolean),...WORDS.filter(w=>w.lv<=G.tier)];
+ const left=[...QP],qs=[];
+ while(qs.length<n&&left.length){const e=pickW(left,x=>Math.max(1,4-level(x.id)));left.splice(left.indexOf(e),1);qs.push({id:e.id,kind:Math.random()<.5?'mean':'rev'})}
+ return qs;
+}
+function tea(k=0,score=0,qs){
+ SC={type:'none'};
+ qs=qs||makeQuiz(5);
+ if(k>=qs.length){
+  const first=qs.length&&G.tea!==G.day;if(first){G.tea=G.day;G.rep+=score*3;save();confetti();sfx('win')}
+  show(`<div class="sign"><div style="font-size:80px">🍵</div><h2>${qs.length?`Đúng ${score}/${qs.length} từ`:'Chưa có từ để ôn'}</h2>
+  <p class="mute">${qs.length?(first?`Nhận ${score*3} uy tín.`:'Hôm nay đã nhận thưởng rồi, lượt này chỉ để luyện.'):'Ghé chợ sỉ để học từ đầu tiên.'}</p></div>
+  ${qs.length?'<button id="again">Ôn thêm 5 từ</button>':''}<button class="go" id="bk">Ra phố</button>`);
+  $('bk').onclick=town;if($('again'))$('again').onclick=()=>tea(0,0);return}
+ const q=qs[k],e=ENT[q.id],mean=q.kind==='mean';
+ const opts=shuffle([e,...shuffle(QP.filter(x=>x.id!==e.id&&x.han!==e.han&&x.vi!==e.vi)).slice(0,3)]);
+ show(`<div class="tag">Quán trà · ${k+1}/${qs.length} · HSK ${e.lv}</div><div class="sign">
+ ${mean?`<div class="han pop" style="font-size:52px;font-weight:700">${e.han}</div><div class="mute">${e.py}</div><button id="hear">🔊 Nghe</button>`:`<h2 class="pop">${e.vi}</h2><div class="mute">Chọn chữ Hán đúng</div>`}
+ <div class="choices" id="ch">${opts.map(o=>mean?`<button data-id="${o.id}" style="font:600 16px var(--body)">${o.vi}</button>`:`<button data-id="${o.id}">${o.han}</button>`).join('')}</div>
+ <div id="fb"></div><button class="go" id="nx" hidden>${k+1<qs.length?'Câu tiếp':'Xem kết quả'}</button></div><button id="bk">Ra phố</button>`);
+ if(mean){say(e.han);$('hear').onclick=()=>say(e.han)}
+ $('bk').onclick=town;
+ $('ch').onclick=ev=>{const b=ev.target.closest('button');if(!b||q.done)return;q.done=1;const ok=b.dataset.id===e.id;sfx(ok?'coin':'bad');
+  [...$('ch').children].forEach(x=>{x.disabled=true;if(x.dataset.id===e.id){x.style.background='var(--jade)';x.style.opacity=1}});
+  if(!ok)b.classList.add('shake');
+  const w=word(e.id);if(ok&&!w.days.includes(G.day))w.days.push(G.day);save();
+  $('fb').innerHTML=`<button class="chat" id="fbs"><b class="han" style="font-size:18px">${e.han}</b> ${e.py} · ${e.vi}<br><span class="han">${e.sent[0]}</span><small>${e.sent[1]}</small><small>${e.sent[2]}</small></button>`;
+  $('fbs').onclick=()=>say(e.sent[0]);
+  say(e.han);$('nx').hidden=false;$('nx').scrollIntoView?.({block:'nearest',behavior:'smooth'});$('nx').onclick=()=>tea(k+1,score+(ok?1:0),qs)};
+}
+
+// ---------- tiệm thú cưng: gọi đúng tên mới mua được
+function petShop(){
+ SC={type:'none'};
+ show(`${hud()}<h2>Tiệm thú cưng 宠物店</h2><p class="mute">Thú cưng đi theo bạn và mang thêm ¥1 mỗi khách phục vụ đúng.</p>
+ <div class="scroll">${Object.entries(PETS).map(([k,p])=>`<button class="card" data-pet="${k}" ${G.pet===k||G.money<p[4]?'disabled':''} style="text-align:left"><span class="ic">${p[0]}</span><span class="grow">${p[3]}<br><span class="mute">¥${p[4]}</span></span><span class="lv">${G.pet===k?'Đang nuôi':'Mua'}</span></button>`).join('')}</div>
+ <button class="go" id="bk">Ra phố</button>`);
+ $('bk').onclick=town;
+ document.querySelectorAll('[data-pet]').forEach(b=>b.onclick=()=>{const k=b.dataset.pet,p=PETS[k];
+  show(`<div class="sign"><div class="pop" style="font-size:96px">${p[0]}</div><h2>Con này tên tiếng Trung là gì?</h2><div class="choices" id="ch">${shuffle(Object.keys(PETS)).map(x=>`<button data-id="${x}">${PETS[x][1]}</button>`).join('')}</div></div><button id="bk">Để sau</button>`);
+  $('bk').onclick=petShop;
+  $('ch').onclick=e=>{const c=e.target.closest('button');if(!c)return;if(c.dataset.id!==k){sfx('bad');c.disabled=true;c.classList.add('shake');return}
+   G.money-=p[4];G.pet=k;save();say(p[1]);sfx('win');confetti();toast(`${p[1]} ${p[2]}: ${p[3]} đã về với bạn`);town()};
+ });
+}
+
+// ---------- nhà hàng: nhiều khách cùng lúc, mỗi khách có đồng hồ chờ
+const qh=l=>NUM[l.n]+l.item.mw+l.item.han;
+const qp=l=>(l.n===1?yi(l.item.mw):NP[l.n])+' '+MW[l.item.mw][0]+' '+l.item.py;
+const qv=l=>l.n+' '+l.item.vi;
+function fill(t,o,m){return t.replace(/\{([01abx])\}/g,(_,k)=>{
+ if(k==='0'||k==='1'){const l=o.lines[+k];return m==='h'?qh(l):m==='p'?qp(l):qv(l)}
+ const it=k==='x'?o.neg:o.lines[k==='a'?0:1].item;return m==='h'?it.han:m==='p'?it.py:it.vi})}
+const orderHan=o=>fill(o.pat.han,o,'h'),orderPy=o=>fill(o.pat.py,o,'p'),orderVi=o=>fill(o.pat.vi,o,'v');
+function makeOrder(){
+ const U=unlocked(),have=U.filter(i=>stock(i.id)),miss=U.filter(i=>!stock(i.id));
+ const mq=G.day<2?2:G.tier<3?3:4;
+ const pool=PATS.filter(p=>G.pats.includes(p.id)&&(p.lines===1||have.length>=2));
+ const pat=pickW(pool,p=>Math.max(1,4-Math.floor((G.pc[p.id]||0)/3)));
+ const pickI=a=>pickW(a,i=>Math.max(1,4-level(i.id)));
+ let lines;
+ if(pat.kind==='ask'){const it=(miss.length&&Math.random()<.4)?pickI(miss):pickI(have.length?have:miss);lines=[{item:it,n:1}]}
+ else if(pat.lines===2){const a=pickI(have),b=pickI(have.filter(i=>i!==a));lines=[{item:a,n:1+rnd(Math.min(stock(a.id),2))},{item:b,n:1+rnd(Math.min(stock(b.id),2))}]}
+ else if(miss.length&&Math.random()<.12){lines=[{item:pickI(miss),n:1+rnd(2)}]}
+ else{const a=pickI(have);lines=[{item:a,n:1+rnd(Math.min(stock(a.id),mq))}]}
+ let neg=null;
+ if(pat.kind==='except'){const c=U.filter(i=>i!==lines[0].item),same=c.filter(i=>i.cat===lines[0].item.cat);neg=pickI(same.length?same:c)}
+ return{pat,lines,neg};
+}
+
+// thời gian chờ thanh toán: 10 đến 20 giây tuỳ độ khó của câu, nhân với nhịp chơi
+const PACES=[[1.6,'Thư thả'],[1,'Chuẩn'],[.8,'Nhanh']];
+const patience=o=>{const qty=o.lines.reduce((s,l)=>s+l.n,0);
+ const base=Math.min(20,10+(o.lines.length>1?3:0)+Math.min(2,qty-o.lines.length)+(o.pat.lv>=4?2:0)+(o.pat.kind==='ask'?1:0));
+ return base*G.pace*(G.day<2?1.5:1)};
+let SV=null;
+const cur=()=>SV&&SV.cs.find(c=>c.id===SV.sel&&c.state==='wait');
+const waiting=()=>SV.cs.filter(c=>c.state==='wait');
+const slotX=(i,n,W)=>W*(.30+.66*(i+.5)/n);
+const barCol=r=>r>.5?'#3fbf8f':r>.25?'#ffc94d':'#e23d3d';
+const PENALTY=3;
+const inkOn=h=>{const n=parseInt(h.slice(1),16),l=.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255);return l>150?'#2a1d14':'#fff'};
+
+function startService(){
+ D={n:0,sales:0,served:0,lost:0,streak:0,words:new Set(),cat:'',missed:[]};
+ SH={c:null,thief:null};SC={type:'dine'};
+ const total=dayTotal();
+ SV={cs:[],sel:null,spawned:0,total,slots:slotsNow(),next:.8,paused:false,uid:0,clock:0,
+  thiefAt:(G.day>1&&Math.random()<.5)?8+Math.random()*total*4:1e9,over:false,cat:'',msg:null,chat:null,chatUntil:0,W:420,deco:unlocked().map(i=>i.ic)};
+ svRender();
+}
+function setPause(v){if(!SV||SV.over)return;SV.paused=v;$('s').classList.toggle('paused',v);const b=$('pause');if(b){b.innerHTML=v?'▶':'<b>II</b>';b.setAttribute('aria-label',v?'Tiếp tục':'Tạm dừng')}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&SC.type==='dine'&&SV&&!SV.over)setPause(true)});
+
+function spawn(){
+ const used=new Set(SV.cs.filter(c=>c.state!=='leave').map(c=>c.slot));let s=0;while(used.has(s))s++;
+ SV.spawned++;SV.uid++;D.n++;
+ const o=makeOrder(),pm=patience(o);
+ SV.cs.push({id:SV.uid,num:SV.uid,slot:s,look:randLook(),x:SV.W+40,state:'in',order:o,tray:[],tries:3,py:false,vi:false,phase:'order',pmax:pm,p:pm,mood:'',total:0,q:null,opts:null});
+}
+function svTick(d,W){
+ if(!SV||SV.over)return;
+ SV.W=W;SV.clock+=d;
+ const act=SV.cs.filter(c=>c.state!=='leave');
+ const can=SV.spawned<SV.total&&act.length<SV.slots&&hasStock();
+ SV.next-=d;
+ if(can){if(!act.length&&SV.next>1.5)SV.next=1.5;if(SV.next<=0){spawn();SV.next=4+Math.random()*3.5}}
+ else SV.next=Math.max(SV.next,1);
+ if(!SH.thief&&SV.clock>=SV.thiefAt){SV.thiefAt=1e9;SH.thief={t:0,x:-40,look:randLook()}}
+ let dirty=false;
+ for(const c of SV.cs.slice()){
+  const goal=c.state==='leave'?W+70:slotX(c.slot,SV.slots,W),dx=goal-c.x,step=150*d;
+  if(d>0){if(Math.abs(dx)>step)c.x+=Math.sign(dx)*step;else c.x=goal}
+  if(c.state==='in'&&Math.abs(c.x-goal)<1){
+   c.state='wait';
+   const sel=cur();
+   if(!sel){SV.sel=c.id;say(orderHan(c.order))}
+   dirty=true;
+  }
+  if(c.state==='wait'&&d>0){c.p-=d;if(c.p<=0)timeout(c)}
+  if(c.state==='leave'&&c.x>=goal-1)SV.cs=SV.cs.filter(x=>x!==c);
+ }
+ if(SV.chat&&SV.clock>SV.chatUntil){SV.chat=null;dirty=true}
+ if(dirty)svRender();
+ svBars();
+ if(!SV.cs.length&&SV.spawned>0&&(SV.spawned>=SV.total||!hasStock())){SV.over=true;ledger()}
+}
+function svBars(){
+ document.querySelectorAll('[data-b]').forEach(el=>{const c=SV.cs.find(x=>x.id===+el.dataset.b);
+  if(c){const r=Math.max(0,c.p/c.pmax);el.style.width=(r*100)+'%';el.style.background=barCol(r)}});
+}
+function timeout(c){
+ c.state='leave';c.mood='bad';sfx('bad');
+ G.rep=Math.max(0,G.rep-PENALTY);D.lost++;D.streak=0;
+ if(c.phase==='order')D.missed.push({h:orderHan(c.order),p:orderPy(c.order),v:orderVi(c.order)});
+ else{for(const l of c.order.lines)G.stock[l.item.id]=stock(l.item.id)+l.n;D.missed.push({h:c.q[0],p:c.q[1],v:'Khách hỏi tổng tiền'})}
+ SV.msg={t:`Khách ${c.num} chờ quá lâu và bỏ đi. −${PENALTY} uy tín.`,cls:'bad'};
+ save();afterLeave(c);
+}
+function afterLeave(c){
+ if(SV.sel===c.id){
+  const w=waiting().sort((a,b)=>a.p-b.p)[0];SV.sel=w?w.id:null;svRender();
+  if(w)say(w.phase==='order'?orderHan(w.order):w.q[0]);
+ }else svRender();
+}
+function svSelect(id,speak=true){
+ const c=SV&&SV.cs.find(x=>x.id===id);if(!c||c.state!=='wait'||SV.paused)return;
+ SV.sel=id;svRender();if(speak)say(c.phase==='order'?orderHan(c.order):c.q[0]);
+}
+function svCycle(dir){
+ const w=waiting().sort((a,b)=>a.num-b.num);if(!w.length)return;
+ const i=w.findIndex(c=>c.id===SV.sel);svSelect(w[(i+dir+w.length)%w.length].id);
+}
+
+function svRender(){
+ const c=cur(),U=unlocked(),cs=CATS.filter(x=>U.some(i=>i.cat===x[0]));
+ if(!cs.some(x=>x[0]===SV.cat))SV.cat=cs[0][0];
+ const top=$('shelf')?$('shelf').scrollTop:0;
+ const bar=x=>Math.max(0,x.p/x.pmax);
+ const chips=SV.cs.filter(x=>x.state!=='leave').sort((a,b)=>a.num-b.num).map(x=>
+  `<button class="gchip${x.id===SV.sel?' sel':''}" data-id="${x.id}" ${x.state==='wait'?'':'disabled'} aria-label="Khách ${x.num}"><i class="n" style="background:${SHIRT[x.look.shirt]};color:${inkOn(SHIRT[x.look.shirt])}">${x.num}</i><span class="bar"><i data-b="${x.id}" style="width:${bar(x)*100}%;background:${barCol(bar(x))}"></i></span><span class="st">${x.state!=='wait'?'…':x.phase==='price'?'💰':'💬'}</span></button>`).join('')
+  ||'<span class="mute">Chưa có khách, đợi một chút…</span>';
+ let han='……',sub='';
+ if(c){if(c.phase==='order'){han=orderHan(c.order);if(c.py)sub+=`<small>${orderPy(c.order)}</small>`;if(c.vi)sub+=`<small><b>${orderVi(c.order)}</b></small>`}
+  else{han=c.q[0];sub=`<small>${c.q[1]}</small>`}}
+ const k=c&&c.phase==='order'?c.order.pat.kind:'';
+ const def=!c?'Chạm vào một khách đang chờ để phục vụ.':c.phase==='price'?'Đọc tổng tiền trước khi khách hết kiên nhẫn.':k==='ask'?'Khách hỏi có hàng không: còn thì đưa 1 cái, hết thì bấm 没有了.':k==='except'?'Khách từ chối một món: chỉ đưa món khách muốn.':'Chạm món trên kệ để bỏ vào khay.';
+ const msg=SV.msg||{t:def,cls:''};
+ const used=id=>c?c.tray.filter(x=>x===id).length:0;
+ let right;
+ if(c&&c.phase==='price'){
+  right=`<div class="sign"><p class="mute">${c.order.lines.map(l=>`${l.item.ic} ${l.n} × ¥${l.item.price}`).join('<br>')}</p><p>Đọc tổng tiền cho khách ${c.num}</p>
+  <div class="choices" id="ch">${c.opts.map(n=>`<button data-n="${n}">${cn(n)}块</button>`).join('')}</div></div>`;
+ }else{
+  const dishes=U.filter(i=>i.cat===SV.cat).map((i,ix)=>{const left=stock(i.id)-used(i.id);
+   return`<button class="dish" data-id="${i.id}" aria-label="${i.vi}, còn ${left}" ${left>0&&c?'':'disabled'}><b class="k">${ix+1}</b>${i.ic}<i>${left}</i></button>`}).join('');
+  right=`<div class="tray" aria-label="Khay hàng">${c&&c.tray.length?c.tray.map((id,j)=>`<button data-k="${j}" aria-label="Bỏ ${BY[id].vi} ra">${BY[id].ic}</button>`).join(''):'<span class="mute">Khay trống</span>'}</div>
+  ${tabs(SV.cat,false,U)}<div class="cabinet" id="shelf">${dishes}</div>
+  <div class="row"><button id="none" ${c?'':'disabled'}>没有了 Hết hàng</button><button class="go grow" id="give" ${c&&c.tray.length?'':'disabled'}>Đưa khách ${c?c.num:''}</button></div>`;
+ }
+ const lives=c&&c.phase==='order'?` · còn ${'❤'.repeat(c.tries)}`:'';
+ show(`${hud()}
+ <div class="play"><div class="col"><div id="stage" class="dine"></div>
+ <div class="gbar"><div class="guests" id="gs">${chips}</div><button id="pause" aria-label="${SV.paused?'Tiếp tục':'Tạm dừng'}">${SV.paused?'▶':'<b>II</b>'}</button></div>
+ <div class="guest"><div class="bubble"><div class="han">${han}</div>${sub}</div></div>
+ <div class="row help"><button id="hear" ${c?'':'disabled'}>🔊 Nghe lại</button><button id="py" ${c&&c.phase==='order'&&!c.py?'':'disabled'}>Pinyin</button><button id="vi" ${c&&c.phase==='order'&&!c.vi?'':'disabled'}>Xem nghĩa</button></div>
+ <div class="msg ${msg.cls}" role="status">${msg.t}${lives}</div>
+ ${SV.chat?`<button class="chat" id="cs"><small>Khách nói thêm · ${SV.chat.han} (${SV.chat.vi}) · HSK ${SV.chat.lv}</small><b class="han" style="font-size:17px">${SV.chat.sent[0]}</b><small>${SV.chat.sent[1]}</small></button>`:''}
+ </div><div class="col">${right}</div></div>
+ <p class="keys"><kbd>Q</kbd><kbd>E</kbd> đổi khách · <kbd>1</kbd>–<kbd>9</kbd> lấy món · <kbd>←</kbd><kbd>→</kbd> đổi kệ · <kbd>⌫</kbd> bỏ món · <kbd>Enter</kbd> đưa khách · <kbd>Space</kbd> nghe lại · <kbd>H</kbd> hết hàng · <kbd>P</kbd> tạm dừng</p>`);
+ $('s').classList.toggle('paused',!!SV.paused);
+ if($('shelf'))$('shelf').scrollTop=top;
+ $('pause').onclick=()=>setPause(!SV.paused);
+ $('gs').onclick=e=>{const b=e.target.closest('.gchip');if(b)svSelect(+b.dataset.id)};
+ if($('cs'))$('cs').onclick=()=>say(SV.chat.sent[0]);
+ $('hear').onclick=()=>{const x=cur();if(x&&!SV.paused)say(x.phase==='order'?orderHan(x.order):x.q[0])};
+ $('py').onclick=()=>{const x=cur();if(x&&!SV.paused){x.py=true;svRender()}};
+ $('vi').onclick=()=>{const x=cur();if(x&&!SV.paused){x.vi=true;svRender()}};
+ const tb=document.querySelector('.tabs');
+ if(tb)tb.onclick=e=>{const b=e.target.closest('.tab');if(b&&!SV.paused){SV.cat=b.dataset.c;svRender()}};
+ if($('shelf'))$('shelf').onclick=e=>{const b=e.target.closest('button'),x=cur();
+  if(b&&x&&!SV.paused&&x.tray.length<8){x.tray.push(b.dataset.id);sfx('tap');
+   const a=b.getBoundingClientRect(),t=document.querySelector('.tray').getBoundingClientRect();fly(BY[b.dataset.id].ic,a.left+a.width/2,a.top,t.left+30-a.left,t.top-a.top,350);svRender()}};
+ const tr=document.querySelector('.tray');
+ if(tr)tr.onclick=e=>{const b=e.target.closest('button'),x=cur();if(b&&x&&!SV.paused){x.tray.splice(+b.dataset.k,1);svRender()}};
+ if($('give'))$('give').onclick=()=>{const x=cur();if(x&&!SV.paused)give(x)};
+ if($('none'))$('none').onclick=()=>{const x=cur();if(x&&!SV.paused)outOfStock(x)};
+ if($('ch'))$('ch').onclick=e=>{const b=e.target.closest('button'),x=cur();if(b&&x&&!SV.paused)payAns(x,+b.dataset.n)};
+}
+
+function credit(c){for(const l of c.order.lines){const w=word(l.item.id);D.words.add(l.item.id);if(!c.vi&&c.tries===3&&!w.days.includes(G.day))w.days.push(G.day)}}
+const patOK=c=>{G.pc[c.order.pat.id]=(G.pc[c.order.pat.id]||0)+1};
+function finish(c,mood){c.state='leave';c.mood=mood;afterLeave(c)}
+function wrong(c,text){
+ c.tries--;D.streak=0;c.tray=[];sfx('bad');
+ if(c.tries>0){SV.msg={t:text,cls:'bad'};svRender();$('stage')&&$('stage').classList.add('shake');return}
+ D.lost++;G.rep=Math.max(0,G.rep-5);c.order.lines.forEach(l=>D.words.add(l.item.id));save();
+ SV.msg={t:`Khách ${c.num} bỏ đi. Đáp án: ${orderHan(c.order)} (${orderVi(c.order)}).`,cls:'bad'};
+ finish(c,'bad');
+}
+function outOfStock(c){
+ if(c.order.lines.some(l=>stock(l.item.id)<l.n)){
+  credit(c);patOK(c);D.served++;G.rep+=4;save();sfx('coin');
+  SV.msg={t:`Khách ${c.num}: đúng, món này hết thật.`,cls:'ok'};finish(c,'ok');
+ }else wrong(c,'Trong kho vẫn còn đủ hàng.');
+}
+function give(c){
+ const got={},L=c.order.lines,neg=c.order.neg;c.tray.forEach(id=>got[id]=(got[id]||0)+1);
+ if(neg&&got[neg.id])return wrong(c,`Khách đã từ chối ${neg.vi}. Chỉ đưa món khách muốn.`);
+ const okItems=Object.keys(got).length===L.length&&L.every(l=>got[l.item.id]);
+ if(!okItems)return wrong(c,'Sai món rồi. Nghe lại tên món nhé.');
+ if(!L.every(l=>got[l.item.id]===l.n))return wrong(c,'Đúng món nhưng sai số lượng.');
+ askPrice(c);
+}
+const PRICEQ=[['多少钱？','Duōshao qián?'],['一共多少钱？','Yígòng duōshao qián?'],['请问，一共多少钱？','Qǐngwèn, yígòng duōshao qián?']];
+function askPrice(c){
+ patOK(c);
+ const L=c.order.lines,total=L.reduce((s,l)=>s+l.item.price*l.n,0);
+ const set=new Set([total]);
+ const near=shuffle([total+1,total-1,total+10,total-10,total+2,total+5,total+100,total-100,total<100?total%10*10+Math.floor(total/10):total+20]).filter(n=>n>0&&n<1000&&n!==total);
+ for(const n of near){if(set.size<4)set.add(n)}
+ for(const l of L)G.stock[l.item.id]=stock(l.item.id)-l.n;
+ c.phase='price';c.total=total;c.q=G.tier<2?PRICEQ[0]:PRICEQ[rnd(3)];c.opts=shuffle([...set]);
+ c.pmax=c.p=10*G.pace*(G.day<2?1.5:1);
+ SV.msg=null;svRender();say(c.q[0]);
+}
+function payAns(c,n){
+ const ok=n===c.total;
+ D.streak=ok?D.streak+1:0;
+ const tip=(ok&&!c.vi?2+(D.streak>=3?2:0):0)+(G.pet?1:0);
+ credit(c);G.money+=c.total+tip;D.sales+=c.total+tip;D.served++;G.rep+=ok?15:10;
+ const w=pickW(WORDS.filter(x=>x.lv<=G.tier),x=>Math.max(1,4-level(x.id)));word(w.id);save();
+ say(cn(c.total)+'块');sfx(ok?'coin':'bad');
+ if($('mn'))$('mn').textContent='¥'+G.money;coins();
+ SV.msg=ok?{t:`Khách ${c.num}: chuẩn. Thu ¥${c.total}${tip?' và tip ¥'+tip:''}.`,cls:'ok'}
+  :{t:`Khách ${c.num}: đáp án là ${cn(c.total)}块 (¥${c.total}). Không có tip đọc giá.`,cls:'bad'};
+ SV.chat=w;SV.chatUntil=SV.clock+14;
+ finish(c,ok?'ok':'bad');
+}
+
+// ----- cảnh nhà hàng
+function dineScene(W,H,dt){
+ const k=SC.k=Math.max(.7,Math.min(2.2,H/190));cx.scale(k,k);W/=k;H/=k;
+ const d=SV&&!SV.paused?dt:0;
+ if(SV)svTick(d,W);
+ if(!SV)return;
+ const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#46201f');g.addColorStop(1,'#6a3426');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ for(let x=0;x<W;x+=34)rr(x,0,17,H,0,'#0000001a');
+ rr(W/2-62,6,124,25,6,'#fff4da');txt('夜市餐馆',W/2,19,16,'#8a1f1c');
+ lantern(26,4,T,.9);lantern(W-26,4,T,.9);
+ // kệ tủ sau lưng: hai tầng bày các món đã mở
+ const deco=SV.deco;
+ for(const y of[66,104]){rr(10,y,W-20,6,2,'#8a5231');rr(10,y+6,W-20,3,0,'#0004');
+  if(deco.length)for(let x=26,i=y>70?5:0;x<W-26;x+=30,i++)txt(deco[i%deco.length],x,y-11,19)}
+ // quầy và người chơi
+ const me=48;drawChar(me,H-34,G.look,{t:T});
+ rr(0,H-52,W,30,3,'#7a4527');rr(0,H-56,W,7,3,'#c98a52');rr(0,H-22,W,22,0,'#4a2f24');
+ for(let x=0;x<W;x+=46)rr(x,H-22,2,22,0,'#0003');
+ txt('🍲',me+54,H-64,20);txt('🥢',me+84,H-62,16);
+ for(let i=0;i<3;i++){const p=(T*.6+i/3)%1;cx.globalAlpha=(1-p)*.5;dot(me+54+Math.sin(T*3+i*2)*4,H-76-p*24,3+p*3,'#fff')}cx.globalAlpha=1;
+ if(G.pet)txt(PETS[G.pet][0],W-26,H-10+Math.sin(T*3)*2,24);
+ txt(`Khách ${SV.spawned}/${SV.total}`,W-54,H-36,11,'#ffd9a0');
+ // khách
+ const sel=cur();
+ for(const c of SV.cs){
+  const goal=c.state==='leave'?W+70:slotX(c.slot,SV.slots,W),walking=!SV.paused&&Math.abs(goal-c.x)>2;
+  drawChar(c.x,H-8,c.look,{t:T,walk:walking,dir:walking?Math.sign(goal-c.x):-1,s:1,mood:c.mood});
+  if(c.state==='wait'){
+   const r=Math.max(0,c.p/c.pmax),bx=c.x-12,by=H-108;
+   dot(c.x-22,by+3,10,'#2a1d14');dot(c.x-22,by+3,8,SHIRT[c.look.shirt]);txt(String(c.num),c.x-22,by+3,11,inkOn(SHIRT[c.look.shirt]));
+   rr(bx,by,42,7,3,'#0007');if(r>0)rr(bx,by,42*r,7,3,r<.25&&Math.sin(T*14)>0?'#ff9a9a':barCol(r));
+   txt(c.phase==='price'?'💰':'💬',c.x+26,H-90+Math.sin(T*4+c.num)*2,16);
+   if(sel&&sel.id===c.id)txt('▼',c.x,by-12+Math.sin(T*6)*3,16,'#ffc94d');
+  }else if(c.state==='leave'&&c.mood){
+   txt(c.mood==='ok'?'❤️':'💢',c.x+22,H-100-Math.sin(T*5)*4,22);if(c.mood==='ok')txt('🛍️',c.x+20,H-30,20);
+  }
+ }
+ // trộm
+ const h=SH.thief;
+ if(h){h.t+=d;
+  if(h.caught){h.hit+=d;drawChar(h.x,H-6,h.look,{t:T,mood:'bad'});txt('✋ Bắt được!',h.x,H-104,16,'#63e6be');if(h.hit>1.2)SH.thief=null}
+  else{const back=h.t>2.6;h.x=back?W*.45-(h.t-2.6)*150:-30+Math.min(1,h.t/2.6)*(W*.45+30);
+   drawChar(h.x,H-6,h.look,{t:T*(back?1.4:.6),walk:true,dir:back?-1:1});rr(h.x-12,H-62,28,9,3,'#111');txt(back?'💰':'🤫',h.x+22,H-90,20);
+   rr(W/2-100,42,200,24,12,Math.sin(T*10)>0?'#e23d3d':'#a82525');txt('抓小偷! Chạm để bắt trộm',W/2,54,12);
+   if(back&&h.x<-30){SH.thief=null;const lost=Math.min(5,G.money);G.money-=lost;save();if($('mn'))$('mn').textContent='¥'+G.money;toast(`Trộm lấy mất ¥${lost}`)}}
+ }
+ if(SV.paused){rr(0,0,W,H,0,'#000a');txt('Tạm dừng',W/2,H/2,22)}
+}
+
+// ---------- sổ cuối ngày
+function ledger(){
+ SC={type:'none'};SH={c:null,thief:null};const spent=G.spent||0;G.spent=0;
+ $('s').classList.remove('paused');
+ const next=TIERS[G.tier+1];let up='',rose=false;
+ if(next&&G.rep>=next.rep){G.tier++;rose=true;up=`Khai trương ${next.name}: mở thêm ${ITEMS.filter(i=>i.tier===G.tier).length} món HSK ${G.tier} và mẫu câu mới.`}
+ else if(next)up=`Cần ${next.rep-G.rep} uy tín nữa để lên ${next.name}.`;
+ else up='Nhà hàng đã lên bậc cao nhất. Giờ là lúc đưa mọi từ lên mức Thuộc.';
+ const ids=[...D.words].filter(id=>ENT[id]);G.day++;save();
+ const miss=D.missed||[];
+ show(`<div class="tag">Sổ cuối ngày ${G.day-1}</div><h2>${up}</h2>
+ <div class="stats"><div><b>¥${D.sales}</b>Thu</div><div><b>¥${spent}</b>Nhập hàng</div><div><b>${D.sales-spent<0?'−':''}¥${Math.abs(D.sales-spent)}</b>Chênh lệch</div></div>
+ <p class="mute">Phục vụ ${D.served} khách, mất ${D.lost} khách. Hàng chưa bán vẫn còn trong kho.</p>
+ ${miss.length?`<p class="mute">Khách bỏ đi vì chờ lâu (−${PENALTY} uy tín mỗi khách). Chạm để nghe lại câu họ nói:</p><div class="missed">${miss.slice(0,4).map(m=>`<button class="chat" data-say="${m.h}"><b class="han" style="font-size:17px">${m.h}</b><small>${m.p}</small><small>${m.v}</small></button>`).join('')}</div>`:''}
+ <div class="scroll">${ids.map(cardFor).join('')}</div>
+ <div class="row"><button id="book">Sổ từ</button><button class="go grow" id="nd">Sang ngày ${G.day}, ra phố</button></div>`);
+ bindSay();$('nd').onclick=town;$('book').onclick=()=>book(ledgerBack);
+ if(rose){confetti();sfx('win')}
+ const snapshot=$('s').innerHTML;
+ function ledgerBack(){show(snapshot);bindSay();$('nd').onclick=town;$('book').onclick=()=>book(ledgerBack)}
+}
+const LVL=['Chưa gặp','Gặp','Nhận ra','Thuộc'];
+function cardFor(id){const e=ENT[id];if(!e)return'';const l=level(id);
+ return`<div class="card"><button class="w" data-say="${e.han}"><span class="ic">${e.ic||'💬'}</span><span class="grow"><span class="han">${e.han}</span> <span class="mute">${e.py}</span><br>${e.vi}</span></button>
+ <span class="lvbox"><span class="lv lv${l}">${LVL[l]}</span><span class="mute">HSK ${e.lv}</span></span>
+ <button class="s" data-say="${e.sent[0]}"><span class="han">${e.sent[0]}</span><small>${e.sent[1]}</small><small>${e.sent[2]}</small></button></div>`}
+function bindSay(){document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say))}
+let BK=0;
+function book(back){
+ SC={type:'none'};
+ const all=[...G.taught.map(id=>BY[id]).filter(Boolean),...WORDS.filter(w=>G.words[w.id])];
+ const list=all.filter(e=>!BK||e.lv===BK).sort((a,b)=>a.lv-b.lv),cnt=lv=>all.filter(e=>!lv||e.lv===lv).length;
+ show(`<h2>Sổ từ</h2><p class="mute">Đã gặp ${all.length} từ, thuộc ${all.filter(e=>level(e.id)===3).length}. Trả lời đúng ngay lần đầu mà không xem nghĩa: 1 ngày là Nhận ra, 3 ngày khác nhau là Thuộc.</p>
+ <div class="chips">${[0,1,2,3,4,5].map(l=>`<button class="${BK===l?'on':''}" data-f="${l}">${l?'HSK '+l:'Tất cả'} (${cnt(l)})</button>`).join('')}</div>
+ <div class="scroll" id="bl">${list.length?list.map(e=>cardFor(e.id)).join(''):'<p class="mute">Chưa có từ nào ở bậc này.</p>'}</div><button class="go" id="bk">Quay lại</button>`);
+ bindSay();$('bk').onclick=back;
+ document.querySelector('.chips').onclick=e=>{const b=e.target.closest('button');if(b){BK=+b.dataset.f;book(back)}};
+}
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const onButton=e.target.tagName==='BUTTON',press=id=>{const b=$(id);if(b&&!b.disabled){b.click();e.preventDefault()}};
+ if(onButton&&(e.key==='Enter'||e.key===' '))return;
+ const n=+e.key,kl=e.key.toLowerCase();
+ if(SC.type==='dine'&&SV&&!SV.over){
+  if(kl==='p'){setPause(!SV.paused);e.preventDefault();return}
+  if(SV.paused)return;
+  if(kl==='q'||kl==='e'){svCycle(kl==='e'?1:-1);e.preventDefault();return}
+ }
+ if(document.querySelector('.tray')){
+  if(n>=1){const b=$('shelf').children[n-1];if(b&&!b.disabled)b.click()}
+  else if(e.key==='Backspace'){const t=document.querySelectorAll('.tray button');if(t.length)t[t.length-1].click();e.preventDefault()}
+  else if(e.key==='Enter')press('give');else if(e.key===' ')press('hear');else if(kl==='h')press('none');
+  else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const t=[...document.querySelectorAll('.tab')],i=t.findIndex(x=>x.classList.contains('on'));if(t.length)t[(i+(e.key==='ArrowRight'?1:-1)+t.length)%t.length].click()}
+ }else if($('ch')){
+  if(n>=1)$('ch').children[n-1]?.click();else if(e.key==='Enter'){const b=$('nx');if(b&&!b.hidden)press('nx')}
+ }else if(SC.type==='street'&&!SC.demo){if(e.key==='Enter'||e.key==='ArrowUp')press('enter')}
+ else if(e.key==='Enter')['next','start','ok','nd','open'].some(id=>$(id)&&(press(id),true));
+});
+title();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
